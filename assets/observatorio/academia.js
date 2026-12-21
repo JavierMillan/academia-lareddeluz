@@ -417,7 +417,7 @@ async function observatorio() {
       show(
         stars[n] + ' · Lectura guiada',
         heading +
-          '<p>Abre el libro que estás leyendo. Vuelve a la última página que marcaste y lee un párrafo en voz alta.</p><blockquote id="prompt" aria-live="polite"></blockquote><button class="extra" id="another">Otra pregunta →</button><p>Puedes usar estas preguntas por tu cuenta o compartirlas con tu grupo de lectura.</p>',
+          '<p>Abre el libro que estás leyendo. Vuelve a la última página que marcaste y lee un párrafo en voz alta.</p><blockquote id="prompt" aria-live="polite"></blockquote><button class="extra" id="another">Otra pregunta →</button><p>Nos reunimos los lunes, miércoles y viernes a las 7:30 a. m. (hora del centro de México).</p><a class="extra" href="https://chat.whatsapp.com/BxRf4AsM93G7DocbbtQGF7" target="_blank" rel="noopener">Unirme al Club de Lectura por WhatsApp ↗</a>',
       );
       let questions = [
           '¿Qué frase subrayarías hoy que ayer habrías dejado pasar?',
