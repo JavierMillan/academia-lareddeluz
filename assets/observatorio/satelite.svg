@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 144">
+<defs>
+ <linearGradient id="foil" x2=".3" y2="1"><stop stop-color="#fffce7"/><stop offset=".22" stop-color="#ffc693"/><stop offset=".46" stop-color="#96513b"/><stop offset=".65" stop-color="#ffd29e"/><stop offset="1" stop-color="#462b38"/></linearGradient>
+ <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".23" stop-color="#cbcfe0"/><stop offset=".58" stop-color="#645e75"/><stop offset="1" stop-color="#201a30"/></linearGradient>
+ <linearGradient id="dish" x2=".77" y2=".6"><stop stop-color="#30243a"/><stop offset=".67" stop-color="#b79bad"/><stop offset="1" stop-color="#fff1d4"/></linearGradient>
+ <pattern id="cell" width="11" height="9" patternUnits="userSpaceOnUse"><rect x=".5" y=".5" width="10" height="8" fill="#323873" stroke="#8a87b6" stroke-width=".55"/><path d="M3 1v7m5-7v7" stroke="#5a5f99" stroke-width=".6"/></pattern>
+ <radialGradient id="pulse"><stop stop-color="#fff"/><stop offset=".18" stop-color="#ff93ae"/><stop offset="1" stop-color="#fd6684" stop-opacity="0"/></radialGradient>
+ <g id="panel"><rect width="77" height="45" fill="url(#cell)" stroke="#fac9a4" stroke-width="1.3"/><path d="M0 45v3h77v-3" fill="#171629"/><path d="M0 0h77L0 29Z" fill="#d3edff" opacity=".16"/><path d="M0 22h77M33 0v45" stroke="#c4a791"/></g>
+</defs>
+<g transform="rotate(16 130 77)">
+ <path d="M20 77H245" stroke="url(#foil)" stroke-width="6"/><path d="M14 77H243" stroke="#b6a3a7" stroke-width="4"/>
+ <use href="#panel" transform="translate(10 54) skewX(-10)"/><use href="#panel" transform="translate(179 54) skewX(-10)"/>
+ <path fill="url(#hull)" d="M107 45h42l13 12v37l-12 10h-42L95 93V57Z"/>
+ <path fill="url(#foil)" d="M108 49h37l9 9v33l-10 6h-36l-7-6V57Z"/>
+ <circle cx="128" cy="74" r="17" fill="#1b1928" stroke="#f4dbac" stroke-width="3"/><circle cx="128" cy="74" r="10" fill="#56507d"/><path d="M121 71q3-8 10-5" stroke="#fff" stroke-width="2" fill="none"/>
+ <path d="M126 55l16-27" stroke="#baaab9" stroke-width="7"/>
+ <g transform="translate(144 27) rotate(23)"><path d="M-32 0Q0 42 32 0" fill="url(#hull)"/><ellipse rx="32" ry="10" fill="url(#dish)" stroke="#fff6de"/><path d="M-23 2L0-19 23 2M0-19V6" fill="none" stroke="#f3dac2" stroke-width="1.6"/><circle cy="-19" r="16" fill="url(#pulse)"/><circle cy="-19" r="3" fill="white"/></g>
+ <path d="M118 102l-6 13h30l-6-13" fill="url(#hull)"/>
+</g></svg>

@@ -61,7 +61,7 @@ async function observatorio() {
     ],
     programs = ['De tu Mente al Mundo', '¡Hablemos Inglés!'],
     stars = ['Lyra', 'Gemini'],
-    colors = ['#e8a13c', '#ff7589'],
+    colors = ['#e8a13c', '#ea4a63'],
     desc = [
       'Diseña con tu marca, escribe guiones y edita tus videos con IA.',
       'Si vas a publicar por primera vez, empieza en Básico. Si ya tienes una cuenta, puedes ir directo a tu nivel.',
@@ -433,6 +433,27 @@ async function observatorio() {
       };
     }
   }
+  const tools = [
+    ['grammar-grill','Pide algo de comer','Elige un lugar y practica cómo pedir o tomar una orden en inglés.'],
+    ['flashcards','Repasa con tarjetas','Intenta recordar una palabra, voltea la tarjeta y decide si quieres volver a verla.'],
+    ['100-palabras','Consulta 100 palabras','Busca una palabra, lee cómo se pronuncia y descubre qué significa.'],
+  ];
+  function practice() {
+    prior = $('scene').querySelector('.satellite');
+    show('Gemini · ¡Hablemos Inglés!', '<h2 id="panelTitle">¿Qué quieres practicar?</h2>' +
+      '<nav class="exercises" aria-label="Ejercicios de inglés">' +
+      tools.map(([slug,title,description],i) =>
+        '<a href="/ingles/recursos/' + slug + '.html"><span>0'+(i+1)+'</span><div><strong>'+title+' ↗</strong><p>'+description+'</p></div></a>'
+      ).join('') + '</nav>');
+  }
+  function syllabus(i) {
+    prior = $('source');
+    const section = data.slice(i*3,i*3+3);
+    show(stars[i] + ' · Temario','<h2 id="panelTitle">'+programs[i]+'</h2>'+
+      (i ? '<a class="practice-link" href="#practica">Ir al satélite de práctica ↗</a>' : '') +
+      section.map((lessons,k) => '<h3>'+names[i*3+k]+' · '+lessons.length+'</h3>'+
+        lessons.map((c,j) => row(c,j,i*3+k)).join('')).join(''));
+  }
   function system(i) {
     let coords = [
       [19, 59, 32, 30],
@@ -445,6 +466,7 @@ async function observatorio() {
       '</h1><p>' +
       stars[i] +
       ' · Elige un mundo</p></div><svg class="orbits" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--accent)" opacity=".42" stroke-width=".85" transform="rotate(-8 500 280)"><ellipse cx="510" cy="580" rx="660" ry="375"/><ellipse cx="510" cy="580" rx="686" ry="390" stroke-dasharray="2 8"/><ellipse cx="510" cy="580" rx="840" ry="535" opacity=".5"/></g></svg>' +
+      (i ? '<a class="satellite" href="#practica"><img alt="" src="/assets/observatorio/satelite.svg"><span>Practicar inglés ↗</span></a>' : '') +
       coords
         .map((c, j) => {
           let n = i * 3 + j,
@@ -472,6 +494,7 @@ async function observatorio() {
     $('intro')?.remove();
     let old = current;
     current = i;
+    root.dataset.constellation = i === 0 ? 'lyra' : i === 1 ? 'gemini' : 'academia';
     root.style.setProperty('--accent', i < 0 ? '#e4cd85' : colors[i]);
     root.style.setProperty('--family', i === 0 ? 'Unbounded' : '"Archivo Black"');
     const prev = $('scene'),
@@ -534,8 +557,9 @@ async function observatorio() {
     }
     $('back').hidden = i < 0;
     $('all').hidden = i >= 0;
-    $('source').href = i < 0 ? 'https://lareddeluz.com/' : i ? '/ingles/' : '/dtmm/';
-    $('source').innerHTML = (i < 0 ? 'La Red de Luz' : 'Programa completo') + ' <span>↗</span>';
+    $('source').href = i < 0 ? 'https://lareddeluz.com/' : i ? '#temario-ingles' : '#temario-dtmm';
+    $('source').target = i < 0 ? '_blank' : '_self';
+    $('source').innerHTML = (i < 0 ? 'La Red de Luz' : 'Ver temario') + ' <span>↗</span>';
     next.querySelectorAll('.target').forEach(
       (b) =>
         (b.onclick = () => {
@@ -565,9 +589,11 @@ async function observatorio() {
       drawer.close();
       return;
     }
-    let i = n >= 0 ? Math.floor(n / 3) : location.hash === '#lyra' ? 0 : location.hash === '#gemini' ? 1 : -1;
+    let i = n >= 0 ? Math.floor(n / 3) : ['#lyra','#temario-dtmm'].includes(location.hash) ? 0 : ['#gemini','#practica','#temario-ingles'].includes(location.hash) ? 1 : -1;
     const direct = !$('scene') || current !== i;
     if (direct) scene(i, n >= 0);
+    if (location.hash === '#practica') return practice();
+    if (location.hash.startsWith('#temario-') && i >= 0) return syllabus(i);
     if (n >= 0) openWorld(n, $('scene').querySelector('[data-id="' + n + '"]'));
   }
   window.onhashchange = route;
@@ -634,6 +660,7 @@ async function observatorio() {
   function show(label, body) {
     $('where').textContent = label;
     content.innerHTML = body;
+    drawer.dataset.panelHash = location.hash;
     drawer.showModal();
     drawer.scrollTop = 0;
     animate(
@@ -677,6 +704,10 @@ async function observatorio() {
     station(n, b);
   }
   drawer.onclose = () => {
+    if (location.hash === '#practica' || location.hash.startsWith('#temario-')) {
+      if (drawer.dataset.panelHash === location.hash)
+        history.replaceState(null,'',current === 1 ? '#gemini' : '#lyra');
+    }
     drawer.classList.remove('study');
     drawer.style.removeProperty('--accent');
     if (prior && prior.isConnected) {
@@ -956,7 +987,7 @@ async function observatorio() {
     loc = j;
     drawer.classList.add('study', 'orbital');
     drawer.style.setProperty('--paper', '#0d0b16');
-    drawer.style.setProperty('--accent', prog ? '#ff9aab' : '#f6c06a');
+    drawer.style.setProperty('--accent', prog ? '#ff7589' : '#f6c06a');
     const sym = {
       arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
       left: '<path d="M20 12H4m7-7-7 7 7 7"/>',
@@ -986,6 +1017,7 @@ async function observatorio() {
     $('cosmos').style.backgroundImage = getComputedStyle(sky).backgroundImage;
     $('flat').src = textures[n];
     drawer.setAttribute('aria-labelledby', 'lessonTitle');
+    drawer.dataset.panelHash = location.hash;
     drawer.showModal();
     drawer.scrollTop = 0;
     const stage = $('stage'),

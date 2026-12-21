@@ -149,6 +149,19 @@ function localizeAcademyLinks(html, academyBase) {
 }
 
 function normalizeHtml(targetRoot, course, academyBase) {
+  const theme = path.join(targetRoot, '..', 'assets', 'observatorio', 'curso.css');
+  const themed = fs.existsSync(theme);
+  const isEnglish = course.publicPath === 'ingles';
+  const worlds = new Map();
+  if (themed) {
+    const catalog = JSON.parse(fs.readFileSync(path.join(targetRoot, 'clases.json'), 'utf8'));
+    for (const row of catalog.filas) {
+      const number = isEnglish ? (row.id === 'sesiones' ? 3 : row.id === 'basico' ? 4 : 5)
+        : (row.id === 'ventas' ? 2 : ['basico','intermedio','avanzado'].includes(row.id) ? 1 : 0);
+      for (const lesson of row.clases) worlds.set(lesson.deck, number);
+    }
+    if (catalog.destacado) worlds.set(catalog.destacado.deck, 2);
+  }
   for (const htmlPath of walkFiles(targetRoot, '.html')) {
     const relativePath = path.relative(targetRoot, htmlPath);
     let html = fs.readFileSync(htmlPath, 'utf8');
@@ -159,6 +172,23 @@ function normalizeHtml(targetRoot, course, academyBase) {
     html = html.replace(/\s*<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
     const canonical = `<link rel="canonical" href="${canonicalUrl(course.canonicalBase, relativePath)}">`;
     if (!/<\/head>/i.test(html)) throw new Error(`HTML has no </head>: ${htmlPath}`);
+    if (themed) {
+      const world = isEnglish ? 'gemini' : 'lyra';
+      const page = relativePath.split(path.sep).join('/');
+      const tool = isEnglish && page.startsWith('recursos/');
+      const kind = /id=["']deck["']/.test(html) ? 'slides' : tool ? 'practice' : 'catalog';
+      html = html.replace(/<body\b/i, `<body data-academy="${world}" data-surface="${kind}"`);
+      html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/observatorio/curso.css">\n</head>');
+      if (kind === 'slides') {
+        const number = worlds.get(page) ?? (isEnglish ? 3 : 0);
+        const key = ['ia','redes','ventas','conversacion','basico','cotidiano'][number];
+        html = html.replace(/ data-volver(?:-texto)?="[^"]*"/g, '')
+          .replace('<body ', `<body data-volver="/#aula-${key}" data-volver-texto="‹ Aula" style="--planet:url(/assets/observatorio/mundo-${number}.webp)" `)
+          .replace('<span class="label">En vivo</span>', '<span class="label">Clase</span>');
+      }
+      if (tool) html = html.replaceAll('href="../recursos.html"', 'href="/#practica"')
+        .replaceAll('href="../index.html"', 'href="/#gemini"');
+    }
     html = html.replace(/<\/head>/i, `${canonical}\n</head>`);
     fs.writeFileSync(htmlPath, html);
   }

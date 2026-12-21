@@ -1,0 +1,103 @@
+/* La misma bóveda y tipografía del observatorio. Cada curso conserva su voz. */
+@font-face{font-family:Inter;src:url(Inter.woff2);font-display:swap}
+@font-face{font-family:Spectral;src:url(Spectral.woff2);font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(Archivo-Black.woff2);font-display:swap}
+@font-face{font-family:Unbounded;src:url(Unbounded.woff2);font-display:swap}
+@font-face{font-family:"Spline Sans";src:url(Spline-Sans.woff2);font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(JetBrains-Mono.woff2);font-display:swap}
+@font-face{font-family:Fraunces;src:url(Fraunces.woff2);font-display:swap}
+@media screen {
+ body[data-academy]{
+  --sky:#0d0b16;--milk:#faf4e7;--gold:#e4cd85;--course:#e8a13c;
+  --char:var(--sky);--char-soft:#1a1725;--on-char:var(--milk);--on-char-soft:#ddd7e5;--on-char-mute:#bcb4c8;
+  --font-body:'Spline Sans',Inter,sans-serif;--font-display:Unbounded,Inter,sans-serif;--font-mono:"JetBrains Mono",monospace;
+  --horizon:url(mundo-0.webp);--sesame:var(--course);--sesame-hi:#ffd596;
+  --panel:#1b1928;--panel-2:#262138;--black:var(--sky);--glow:transparent;
+  font-family:var(--font-body);background:var(--sky);color:var(--milk)
+ }
+ body[data-academy=lyra]{--lesson-title:Fraunces,Georgia,serif;--tint:#19140f;--milk:#f3ead7}
+ body[data-academy=gemini]{--lesson-title:'Archivo Black',Inter,sans-serif;--tint:#0a0a0a;--course:#ea4a63;--sesame-hi:#ff7589;--sesame-deep:#c8102e;--milk:#f2f0ec;--font-display:"Archivo Black",sans-serif;--horizon:url(mundo-3.webp)}
+ body[data-surface=slides] .slide:not(.paper),body[data-academy=gemini] .slide.paper{
+  background:linear-gradient(105deg,#0d0b16f5,#0d0b16c9),url(cielo.webp) center/cover,var(--sky)
+ }
+ body[data-surface=slides] #deck>.slide:first-child{
+  isolation:isolate;background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 88%,transparent),#0d0b168c),url(cielo.webp) center/cover,var(--sky);color:var(--milk)
+ }
+ body[data-surface=slides] #deck>.slide:first-child:before{
+  content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;--rise:68vh;
+  background:var(--planet,var(--horizon)) right -26vw top var(--rise)/96vw auto no-repeat;opacity:.86;filter:drop-shadow(0 -6px 28px #ecaf7b38)
+ }
+ body[data-surface=slides] #deck>.slide:first-child:after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#090712de,transparent 20%,transparent 70%,#09071552)
+ }
+ body[data-surface=slides] #deck>.slide:first-child h1{font:500 clamp(38px,5.5vw,96px)/1.06 var(--lesson-title);text-transform:none;letter-spacing:-.035em;text-wrap:balance}
+ body[data-surface=slides] #deck>.slide:first-child .lead{font:400 clamp(16px,1.6vw,26px)/1.5 Inter,sans-serif;color:#f4efe9;text-wrap:pretty}
+ body[data-surface=slides] .slide:first-child :is(.hl,.eyebrow),body[data-academy=gemini] .slide .hl{color:var(--course)}
+ body[data-surface=slides] :is(.constelacion-tag,.live-badge){border-color:#e4cd8566;background:#0d0b1688;color:var(--milk)}
+ body[data-surface=slides] .slide:first-child .glow{display:none}
+ body[data-surface=slides] #hud{background:#0d0b16f5;border:1px solid #e4cd8542;border-radius:14px;color:var(--milk);gap:.65rem;padding:5px 8px;box-shadow:0 3px 10px #0003,0 18px 32px #0003}
+ body[data-surface=slides] #hud .navbtn{background:none;color:var(--milk);border-color:#ffffff38}
+ body[data-surface=slides] #hud .navbtn:hover{color:var(--course);border-color:currentColor}
+ body[data-surface=slides] #bar{background:var(--course)}
+ body[data-surface=slides] .brandmark{color:#ccc4d7}
+ body[data-academy=lyra] .paper .brandmark{color:#5c5166}
+ body[data-surface=catalog],body[data-surface=practice]{
+  background:linear-gradient(#0d0b1670,#0d0b16ee 740px,var(--sky)),url(cielo.webp) center top / cover fixed,var(--sky);min-height:100svh
+ }
+ body[data-academy] .topbar{background:#0d0b16ef;border-bottom:1px solid #e4cd853d;backdrop-filter:blur(18px)}
+ body[data-academy] .topbar :is(.tb-btn,.back,.academy-brand,.all-constellations){color:var(--milk);text-transform:none;font:500 14px Inter,sans-serif;letter-spacing:0;border-color:#e4cd8552}
+ body[data-surface=catalog] h1,body[data-surface=practice] h1{font:500 clamp(32px,4.2vw,72px)/1.08 var(--lesson-title);letter-spacing:-.035em;color:var(--milk);text-transform:none;text-wrap:balance}
+ body[data-surface=practice] .wrap{position:relative}
+ body[data-surface=practice] .wrap :is(.eyebrow,.hl,.lt){color:var(--course)}
+ body[data-surface=practice] .wrap .sub{font:400 17px/1.55 Inter,sans-serif;color:#e2dce9;max-width:65ch}
+ body[data-surface=practice] :is(.nota,.cat,.panel,#buscar){background:#191625ed;border-color:#ffffff30}
+ body[data-surface=practice] .wrap .rule{background:var(--course)}
+ body[data-surface=practice] .topbar+.wrap .eyebrow{color:var(--milk)}
+ body[data-surface=practice] .topbar .tb-btn.primary{color:var(--milk)}
+ @media(max-width:650px){
+  body[data-surface=slides] #hud{gap:6px;padding:4px 6px;max-width:calc(100vw - 18px)}
+  body[data-surface=slides] .slide:first-child .brandmark{display:none}
+  body[data-surface=slides] #deck>.slide:first-child:before{--rise:76svh;background-position:right -48vw top var(--rise);background-size:150vw auto}
+  body[data-surface=slides] #deck>.slide:first-child h1{font-size:clamp(27px,8vw,50px);overflow-wrap:anywhere}
+  body[data-surface=practice] .topbar :is(.back,.tb-btn){padding:8px 6px;font-size:12px}
+  body[data-surface=practice] .topbar{gap:5px;padding-inline:10px}
+ }
+}
+
+
+@media screen {
+ body[data-academy=gemini] .topbar .academy-brand{color:var(--gold)}
+ body[data-academy=gemini] .topbar .back,body[data-academy=gemini] .topbar .tb-btn{border-color:#ffffff42}
+ body[data-academy=gemini] #deck>.slide:first-child .constelacion-tag{border-color:#ffffff3b}
+ body[data-academy=gemini] #deck>.slide:first-child .live-badge{border-color:#c8102e;color:var(--milk)}
+ body[data-academy=gemini] #deck>.slide:first-child .live-badge .label{color:var(--milk)}
+ body[data-academy=gemini] #deck>.slide:first-child .live-badge .dot{background:#ea4a63;animation:none}
+ body[data-academy=gemini] #hud,body[data-academy=gemini] .topbar{border-color:#ffffff32}
+ body[data-academy=gemini] #deck>.slide:first-child h1{text-transform:uppercase;font-size:clamp(28px,4.7vw,80px)}
+ body[data-academy=gemini] .wrap .eyebrow::before{background:#c8102e}
+ body[data-academy=gemini] .wrap h1{text-transform:none}
+ body[data-academy=gemini] .wrap .sub{font-family:'Spline Sans',sans-serif}
+ body[data-academy=lyra] #deck>.slide:first-child .eyebrow{font-family:var(--font-mono);color:var(--course)}
+ @media(max-width:650px){
+  body[data-academy=gemini] #deck>.slide:first-child h1{font-size:clamp(26px,8vw,48px)}
+ }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ body[data-academy=lyra] #deck>.slide.active:first-child::before{animation:lyra-rise 1.65s cubic-bezier(.17,.75,.24,1) both}
+ body[data-academy=gemini] #deck>.slide.active:first-child .hl{animation:gemini-voice .86s ease-out both}
+ body[data-academy=gemini] #deck>.slide.active:first-child .live-badge .dot{animation:gemini-signal .9s ease-out 2}
+ @keyframes lyra-rise{from{background-position-y:calc(var(--rise) + 5vh);opacity:.1}to{background-position-y:var(--rise);opacity:.86}}
+ @keyframes gemini-voice{0%,32%{opacity:.35}100%{opacity:1}}
+ @keyframes gemini-signal{0%,40%{box-shadow:0 0 0 0 #ea4a6360}35%,85%{box-shadow:0 0 0 8px transparent}}
+}
+@media screen {
+ /* Los anillos dejan más margen transparente en el borde superior. */
+ body[data-volver="/#aula-ia"] #deck>.slide:first-child::before,
+ body[data-volver="/#aula-basico"] #deck>.slide:first-child::before{--rise:calc(69vh - 22vw)}
+ body[data-surface=slides] #deck>.slide:first-child .bleed{max-width:100%;overflow:clip}
+ @media(max-width:650px){
+  body[data-volver="/#aula-ia"] #deck>.slide:first-child::before,
+  body[data-volver="/#aula-basico"] #deck>.slide:first-child::before{--rise:calc(76svh - 34vw)}
+ }
+}
