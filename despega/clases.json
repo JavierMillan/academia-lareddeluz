@@ -1,0 +1,21 @@
+{
+  "filas": [
+    {
+      "id": "taller",
+      "titulo": "Taller DESPEGA",
+      "clases": [
+        {
+          "id": "despega-taller",
+          "titulo": "DESPEGA en vivo",
+          "deck": "./",
+          "recursos": [
+            {
+              "titulo": "Bitácora interactiva",
+              "url": "taller/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
