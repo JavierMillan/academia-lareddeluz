@@ -37,11 +37,12 @@ details{margin:15px 0;font-size:14px}summary{color:var(--gold);cursor:pointer;pa
 .record{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.record img{width:100%}
 [hidden]{display:none!important}
 @media print{body:before,header,nav,#bar,#controls,#status,#clock,details,.label{display:none!important}html{background:white;color:black}h1{font-size:24pt}.record{break-inside:avoid}.record img{max-width:360px;background:#161423;print-color-adjust:exact}#hint{color:black}}
-header a{min-width:0}#study{display:block;margin:1em 0;font-size:14px}#controls{flex-wrap:wrap}textarea{max-width:100%}h1,p{overflow-wrap:anywhere}#clock{justify-content:flex-start}#clock time{margin-right:auto}#previous:empty{display:none}@media print{#study,#previous>.record{display:none}}@media(max-width:370px){body{padding:0 15px}header a{font-size:10px}button{padding:8px 10px}}</style></head>
+header a{min-width:0}#study{display:block;margin:1em 0;font-size:14px}#controls{flex-wrap:wrap}textarea{max-width:100%}h1,p{overflow-wrap:anywhere}#clock{justify-content:flex-start}#clock time{margin-right:auto}#previous:empty{display:none}@media print{#study,#previous>.record{display:none}}@media(max-width:370px){body{padding:0 15px}header a{font-size:10px}button{padding:8px 10px}}#basic:not([hidden])~*,body:has(#basic:not([hidden])) nav,body:has(#basic:not([hidden])) #jump{display:none}#basic{padding:18px 0}</style></head>
 <body>
 <header><a href="/#aquila"><img alt="" src="/assets/imgs/reddeluz.png">LA RED DE LUZ</a><select id="jump" aria-label="Ir a una actividad"></select></header>
 <div id="bar"></div>
 <main>
+<section id="basic"><h1>DESPEGA</h1><p>La bitácora necesita JavaScript para guardar tus respuestas. También puedes leer las 20 diapositivas sin activar el visor.</p><a href="/despega/?lectura=1">Leer DESPEGA en vertical →</a></section>
 <section id="content">
 <svg aria-hidden="true" class="compass" viewBox="-110 -110 220 220" fill="none" stroke="#e4cd85" stroke-width=".8">
 <circle r="94"/><circle r="85" stroke-dasharray="1 3"/><circle r="65" opacity=".5"/><path d="M-108 0H108M0 -108V108M-68 -68L68 68M68 -68L-68 68" opacity=".55"/>
@@ -131,5 +132,6 @@ try{
  }
 }catch{}
 show(data.i);
+$('basic').hidden=true;
 </script></body></html>
 
