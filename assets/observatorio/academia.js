@@ -326,7 +326,7 @@ async function observatorio() {
     const notes = [
       'IA, redes sociales y ventas',
       'Conversación e inglés cotidiano',
-      '20 ejercicios de escritura',
+      'Taller y ejercicios de escritura',
       'Lectura guiada',
     ];
     return (
@@ -411,7 +411,7 @@ async function observatorio() {
       show(
         stars[n],
         heading +
-          '<p>Piensa en algo que aceptaste hacer esta semana. ¿Qué habrías contestado si hubieras tenido un día para pensarlo?</p><p>En el cuaderno de DESPEGA puedes escoger entre 20 ejercicios. Si quieres empezar por uno breve, busca «Escúchate».</p><a class="extra" href="https://lareddeluz.com/ejercicios/" target="_blank" rel="noopener">Abrir el cuaderno de ejercicios ↗</a><br><a href="https://lareddeluz.com/despega/" target="_blank" rel="noopener">Conocer el método DESPEGA ↗</a>',
+          '<p>En el taller de Javier Millán vas a elegir una meta y dedicar media hora a dar el primer paso.</p><a class="extra" href="/despega/">Abrir presentación →</a><br><a class="extra" href="/despega/taller/">Abrir mi bitácora →</a><p>Usa la presentación para guiar al grupo y la bitácora para escribir y dibujar en tu celular. Tus respuestas se guardan en este navegador.</p><p>También puedes practicar por tu cuenta con los 20 ejercicios de escritura.</p><a class="extra" href="https://lareddeluz.com/ejercicios/" target="_blank" rel="noopener">Abrir el cuaderno de ejercicios ↗</a><br><a href="https://lareddeluz.com/despega/" target="_blank" rel="noopener">Conocer el método DESPEGA ↗</a>',
       );
     else {
       show(
@@ -592,6 +592,7 @@ async function observatorio() {
     let i = n >= 0 ? Math.floor(n / 3) : ['#lyra','#temario-dtmm'].includes(location.hash) ? 0 : ['#gemini','#practica','#temario-ingles'].includes(location.hash) ? 1 : -1;
     const direct = !$('scene') || current !== i;
     if (direct) scene(i, n >= 0);
+    if (location.hash === '#aquila') return more(2);
     if (location.hash === '#practica') return practice();
     if (location.hash.startsWith('#temario-') && i >= 0) return syllabus(i);
     if (n >= 0) openWorld(n, $('scene').querySelector('[data-id="' + n + '"]'));
@@ -704,6 +705,7 @@ async function observatorio() {
     station(n, b);
   }
   drawer.onclose = () => {
+    if (location.hash === '#aquila' && drawer.dataset.panelHash === '#aquila') history.replaceState(null, '', '#observatorio');
     if (location.hash === '#practica' || location.hash.startsWith('#temario-')) {
       if (drawer.dataset.panelHash === location.hash)
         history.replaceState(null,'',current === 1 ? '#gemini' : '#lyra');
