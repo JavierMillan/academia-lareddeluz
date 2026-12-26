@@ -323,6 +323,19 @@ function buildAcademy(options) {
     removeInternals(targetRoot);
   }
 
+  // Aquila publica un taller independiente, sin duplicar el motor ni los catálogos de los hubs.
+  const aquila = path.join(academyRoot, 'despega');
+  if (fs.existsSync(aquila)) {
+    const target = path.join(outDir, 'despega');
+    for (const file of ['index.html', 'taller/index.html', 'clases.json', 'constelacion.json']) {
+      copyRequired(path.join(aquila, file), path.join(target, file), 'DESPEGA ' + file);
+    }
+    for (const file of ['deck.css', 'deck.js', 'progreso.js']) {
+      copyRequired(path.join(academyRoot, manifest.engine.sourcePath, file),
+        path.join(target, manifest.engine.publicPath, file), 'Motor DESPEGA ' + file);
+    }
+  }
+
   writeSitemap(outDir, academyBase);
   writeLlms(outDir, academyRoot, manifest, academyBase);
   injectAnalytics(outDir, manifest.analitica);
