@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b16">
+<meta name="robots" content="noindex,nofollow">
+<title>DESPEGA · Taller con bitácora | Academia La Red de Luz</title>
+<link rel="icon" href="/assets/imgs/reddeluz.png">
+<style>
+@font-face{font-family:Spectral;src:url(/assets/observatorio/Spectral.woff2);font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/observatorio/Inter.woff2);font-display:swap}
+@font-face{font-family:Jet;src:url(/assets/observatorio/JetBrains-Mono.woff2);font-display:swap}
+*{box-sizing:border-box}html{color-scheme:dark;--gold:#e4cd85;--milk:#f9f4e3;--line:#e4cd8540;background:#0d0b16;color:var(--milk);font:16px/1.55 Inter,sans-serif}
+body{margin:auto;max-width:720px;padding:0 22px;min-height:100svh;display:flex;flex-direction:column}
+body:before{content:'';position:fixed;inset:0;background:linear-gradient(#0d0b1650,#0d0b16 78%),url(/assets/observatorio/cielo.webp) center/cover;opacity:.38;z-index:-1}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:12px 0;border-bottom:1px solid var(--line)}
+a,button,select{color:var(--gold);font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,select{background:transparent;border:1px solid var(--line);border-radius:8px;min-height:46px;padding:8px 14px}
+select{max-width:45%;font-size:14px}option{background:#161423}
+small,.label,header a,time{font:12px/1.5 Jet,monospace;letter-spacing:.06em;color:var(--gold)}
+header a{display:flex;align-items:center;gap:9px}header img{width:34px;height:34px;object-fit:contain}
+main{flex:1;padding:26px 0 12px}h1,h2{font:400 clamp(34px,7vw,50px)/1.12 Spectral,Georgia,serif;margin:14px 0 18px;text-wrap:balance}
+p{margin:12px 0;white-space:pre-line}#hint{color:var(--gold);font-size:15px}
+textarea,canvas{display:block;background:#161423e0;border:1px solid var(--line);border-radius:10px;color:var(--milk);width:100%;padding:14px;font:16px/1.6 Inter,sans-serif;resize:vertical;margin:10px 0}
+canvas{padding:0;touch-action:none;aspect-ratio:1.5;cursor:crosshair}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{padding:12px 0 max(14px,env(safe-area-inset-bottom));position:sticky;bottom:0;background:#0d0b16f7;border-top:1px solid var(--line)}
+.primary{background:var(--gold);color:#0d0b16;font-weight:600;flex:1}
+#clock{margin:18px 0;flex-wrap:wrap}time{font-size:24px}#clock button{font-size:14px;padding:8px 12px}
+#status,.muted{font-size:13px;color:#d3cfc5}#status{margin:6px 0}
+#bar{height:2px;background:var(--gold)}
+.home{text-align:center;margin:auto;max-width:490px}.home h1{font-size:clamp(46px,12vw,80px);color:var(--gold);letter-spacing:.05em}
+.compass{display:block;width:min(44vw,21svh,190px);margin:0 auto 18px}
+details{margin:15px 0;font-size:14px}summary{color:var(--gold);cursor:pointer;padding:7px 0}
+.record{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.record img{width:100%}
+[hidden]{display:none!important}
+@media print{body:before,header,nav,#bar,#controls,#status,#clock,details,.label{display:none!important}html{background:white;color:black}h1{font-size:24pt}.record{break-inside:avoid}.record img{max-width:360px;background:#161423;print-color-adjust:exact}#hint{color:black}}
+</style></head>
+<body>
+<header><a href="/"><img alt="" src="/assets/imgs/reddeluz.png">LA RED DE LUZ</a><select id="jump" aria-label="Ir a una actividad"></select></header>
+<div id="bar"></div>
+<main>
+<section id="content">
+<svg aria-hidden="true" class="compass" viewBox="-110 -110 220 220" fill="none" stroke="#e4cd85" stroke-width=".8">
+<circle r="94"/><circle r="85" stroke-dasharray="1 3"/><circle r="65" opacity=".5"/><path d="M-108 0H108M0 -108V108M-68 -68L68 68M68 -68L-68 68" opacity=".55"/>
+<g transform="rotate(28)"><path d="M0 -92L15 0L0 92L-15 0Z"/><path fill="#e4cd85" d="M0 -92V0H-15ZM0 92V0H15Z"/></g><circle r="5" fill="#0d0b16"/></svg>
+<div class="label" id="label"></div><h1 id="heading" tabindex="-1"></h1><p id="bodytext"></p><p id="hint"></p>
+</section>
+<div id="clock" class="row"><time id="counter"></time><button id="play">Iniciar</button><button id="reset">Reiniciar</button></div>
+<div id="previous"></div>
+<div id="pad"><canvas width="900" height="600" aria-label="Dibuja con el dedo o usa la descripción escrita"></canvas><button id="undo">Deshacer trazo</button></div>
+<div id="entry"><label for="answer" class="label">MI BITÁCORA</label><textarea id="answer" rows="5" placeholder="Escribe aquí…"></textarea></div>
+<div id="controls" class="row"><button id="download">Descargar bitácora</button><button id="print">Imprimir</button></div>
+<div id="status" role="status"></div>
+<details><summary>Guardado y privacidad</summary><p>Las respuestas y dibujos se guardan en este navegador. Quien use el mismo perfil podría verlos. Al borrar los datos del sitio o cerrar una sesión de incógnito puedes perderlos. Descarga tu copia antes de salir. El archivo descargado se guarda por separado.</p><button id="erase">Borrar mis datos del taller</button></details>
+</main>
+<nav><button id="back">Atrás</button><button id="next" class="primary">Empezar</button></nav>
+<script>
+'use strict';
+const steps=
+[["Taller con bitácora","DESPEGA","Metodología ágil para soltar la vida que no es tuya","Javier Millán"],["Primer dibujo","Dibuja una casa","Usa una hoja o dibuja aquí con el dedo. Tienes tres minutos.","Guarda tu dibujo para el final."],["Reflexión","¿Qué es una creencia?","¿De qué color es el cielo? ¿Y al atardecer?","Una creencia es algo que das por cierto. Escribe una idea que hayas dejado de cuestionar."],["Escritura rápida","¿Cómo termina la frase?","El dinero no crece en…\nCalladito te ves más…\nMás vale malo por conocido que…","Elige una y escribe cuándo la escuchaste por primera vez, si lo recuerdas."],["Bitácora","¿Cuándo ibas en automático?","Piensa en un día que se te fue sin darte cuenta.","Describe una escena. ¿Qué estabas haciendo? ¿Dónde tenías la cabeza?"],["Diez frases","Descubre tu realidad","Escribe diez frases que has escuchado sobre el dinero, el amor, el trabajo o tu cuerpo.","Escribe una por línea. Por ejemplo, «Para tener dinero hay que romperse el lomo»."],["Visualización","A la deriva","Imagina que despiertas en un barco en medio del mar.","Imagina que hay cajas en la cubierta. Sin abrirlas, ¿qué te pesa? Anota qué sentiste."],["El morral","¿Qué te tocó cargar?","Lee las frases de tu morral. Si estás a solas, relee tu lista.","Copia la que más reconoces. ¿En qué momento la has repetido tú?"],["Bitácora","Mi punto de partida","Esta semana pasó…\nLo que me dije en ese momento fue…\nAlgo que me gustaría hacer distinto es…","Subraya lo que alguien más habría podido observar."],["Bitácora","Envía calma a tu cuerpo","¿Cómo has comido y dormido esta semana? ¿Cuánto te has movido? ¿Cuánta agua has tomado?","Califica cada aspecto del 1 al 5. El 1 significa que necesita atención y el 5 que te funciona bien."],["Bitácora","¿Qué escuchas todos los días?","Anota la canción, la serie y la cuenta que más frecuentaste esta semana.","Elige una. ¿Qué mensaje te repite y cómo te quedas después?"],["Pausa guiada","¿Qué notas en tu cuerpo?","Apoya los pies en el piso. Deja que el aire entre y salga a tu ritmo.","Al terminar, escribe qué notas ahora y qué necesitas."],["El morral","Selecciona tus tesoros","Lee cada frase y pregúntate si te acerca a la persona que quieres ser.","Agrupa tus frases en tres listas. ¿Cuáles conservas, cuáles sueltas y cuáles quieres reescribir?"],["Bitácora","Una frase que sí te sirve","Antes pensaba que tenía que saberlo todo para enseñar.","Reescribe tu frase. Por ejemplo, «Puedo enseñar algo que ya probé y decir qué sigo aprendiendo»."],["Descanso","Diez minutos para ti","Estírate, toma agua o sal un rato.","Cuando vuelvas, elige una meta que quieras trabajar."],["La montaña","Planifica tu ruta","Imagina que llegas a la cima. ¿Qué está pasando ahí que hoy todavía no pasa?","Escribe tu meta en una frase."],["Bitácora","Hola, soy…","Ponle nombre a tu «súper tú» y escribe tres cualidades que te gustaría practicar.","Elige una. ¿Qué harías mañana para ponerla en práctica?"],["Notas adhesivas","¿Qué necesitas saber hacer?","Anota una habilidad por papelito. Elige la que más te ayudaría a empezar.","Para dar mi primera clase necesito explicar una idea. Puedo ensayar con un audio de un minuto."],["Bitácora","Tu tablero de trabajo","Haz tres listas en tu bitácora. Por hacer, haciendo y hecho.","Elige una sola tarea para «Haciendo». Debe caber en media hora."],["Bitácora","¿Cómo sabrás que terminaste?","En media hora voy a tener…\nSabré que terminé cuando…","«Tendré una invitación lista para Ana con el tema, la hora y una pregunta para confirmar»."],["Trabajo individual","Ejecuta con foco","Dedica 28 minutos a tu tarea. En la siguiente pantalla tendrás dos minutos más para guardarla.","Si te atoras, escribe la primera línea de la versión más sencilla que puedas terminar hoy."],["Últimos 2 minutos","¿Qué alcanzaste a hacer?","Guarda lo que tienes. Puede ser una hoja, un audio o un mensaje.","Si falta algo, anota exactamente dónde vas a retomar la tarea."],["Bitácora","Guarda aprendizajes","Completa la frase «Yo hoy…» con algo que puedas mostrar.","Si terminaste, anota la tarea en «Hecho». Si te faltó algo, registra hasta dónde llegaste."],["Bitácora","¿Qué aprendiste al intentarlo?","¿Qué pasó cuando empezaste?\n¿Qué te ayudó o te estorbó?\n¿Qué probarías la próxima vez?","«Escribí la invitación en diez minutos. Tardé otros veinte en elegir una foto. La próxima vez usaré solo texto»."],["Tarjeta de imprevisto","Ajusta tu rumbo","Saca una tarjeta. ¿Qué parte del plan se cae si eso pasa mañana?","Si estás practicando a solas, imagina que te cambiaron el horario de trabajo."],["3 minutos de escritura","¿Qué otra ruta te sirve?","Tacha el paso que ya no puedes dar. Escribe una alternativa que te acerque a la misma meta.","«Ya no puedo dar la clase en vivo. Voy a grabar el ejercicio y pedirle a Ana que lo pruebe»."],["Bitácora","Tu siguiente cita contigo","El día ___ a las ___ voy a ___ durante ___ minutos.","¿Qué vas a revisar dentro de una semana para saber si te funcionó?"],["Segundo dibujo","¿Cómo sería vivir en esa casa?","Piensa en un día cualquiera de la vida que quieres. ¿Qué haces al despertar? ¿Con quién compartes el espacio?","Dibuja la casa donde te gustaría vivir ese día."],["Los dos dibujos","¿Qué elegiste esta vez?","Pon las dos casas juntas. ¿Qué conservaste? ¿Qué cambiaste? ¿Qué apareció sin que lo pensaras?","Escribe una decisión de tu vida que te gustaría volver a tomar con más tiempo."],["La segunda luz","¿A quién le regalarás tu otra luz?","Imagina que tienes dos luces. Una es tuya y la otra es para regalar.","Escribe el nombre de esa persona y qué le dirías al entregársela."],["La Red de Luz","Gracias por estar en esta red","¿Qué vas a contar la próxima semana cuando te preguntemos cómo te fue?","Descarga tu bitácora para conservar una copia."]]
+const $=id=>document.getElementById(id), key='lrdl.despega.taller.v1';
+const minutes=[0,3,3,4,12,8,10,5,7,8,6,11,10,10,10,5,8,7,8,5,28,2,6,6,4,3,8,8,6,4,0];
+let data={i:0,answers:{},drawings:{}}, seconds=0,end=0,stroke=null;
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved?.answers&&saved.drawings&&steps[saved.i])data=saved}catch{}
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));$('status').textContent=data.i?'Guardado en este navegador.':'Tus respuestas se quedan en este navegador.'}
+ catch{$('status').textContent='No se pudo guardar. Descarga tu bitácora antes de salir.'}
+}
+function paint(c,lines){
+ c.clearRect(0,0,900,600);c.lineWidth=5;c.lineJoin=c.lineCap='round';c.strokeStyle='#e4cd85';
+ for(const line of lines||[]){c.beginPath();for(const point of line)c.lineTo(...point);c.stroke()}
+}
+function point(e){let r=canvas.getBoundingClientRect();return [Math.round((e.clientX-r.left)*900/r.width),Math.round((e.clientY-r.top)*600/r.height)]}
+canvas.onpointerdown=e=>{if(!e.isPrimary)return;canvas.setPointerCapture(e.pointerId);stroke=[point(e)];(data.drawings[data.i]??=[]).push(stroke)};
+canvas.onpointermove=e=>{if(stroke&&e.isPrimary){stroke.push(point(e));paint(ctx,data.drawings[data.i])}};
+canvas.onlostpointercapture=()=>{stroke=null;save()};
+$('undo').onclick=()=>{let lines=data.drawings[data.i];lines?.pop();paint(ctx,lines);save()};
+function record(parent,i){
+ let lines=data.drawings[i],answer=data.answers[i];if(!lines?.length&&!answer?.trim())return;
+ let box=document.createElement('div');box.className='record';let title=document.createElement('strong');title.textContent=steps[i][1];box.append(title);
+ if(lines?.length){let c=canvas.cloneNode();paint(c.getContext('2d'),lines);let img=new Image();img.src=c.toDataURL();img.alt=steps[i][1];box.append(img)}
+ let p=document.createElement('p');p.textContent=answer||'';box.append(p);parent.append(box)
+}
+function tick(){
+ if(end){seconds=Math.max(0,Math.ceil((end-Date.now())/1000));if(!seconds)end=0}
+ $('counter').textContent=seconds?[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':'):'Tiempo cumplido';
+ $('play').textContent=end?'Pausar':!seconds?'Repetir':seconds===minutes[data.i]*60?'Iniciar':'Continuar'
+}
+setInterval(()=>{if(end)tick()},250);
+$('play').onclick=()=>{if(end){tick();end=0}else{seconds=seconds||minutes[data.i]*60;end=Date.now()+seconds*1000}tick()};
+$('reset').onclick=()=>{end=0;seconds=minutes[data.i]*60;tick()};
+steps.forEach((s,i)=>$('jump').add(new Option(i?i+'. '+s[1]:'Inicio',i)));
+function show(i){
+ data.i=i;end=0;seconds=minutes[i]*60;tick();let [label,h,b,c]=steps[i],draw=i===1||i===27;
+ $('content').className=i?'':'home';document.querySelector('svg').hidden=!!i;document.querySelector('svg').style.display=i?'none':'block';
+ $('label').textContent=(i?String(i).padStart(2,'0')+' / 30   ·   ':'')+label.toUpperCase();
+ $('heading').textContent=h;$('bodytext').textContent=b;$('hint').textContent=c;
+ $('clock').hidden=!seconds;$('entry').hidden=!i||i===14;$('pad').hidden=!draw;
+ $('answer').value=data.answers[i]||'';$('answer').placeholder=draw?'También puedes describir la casa…':i===5?'Una frase por línea…':'Escribe aquí…';
+ if(draw)paint(ctx,data.drawings[i]);
+ $('previous').replaceChildren();
+ let refs={7:[5],12:[5,7],13:[12],17:[15],18:[17],19:[18],20:[19],21:[20],22:[19,21],25:[15,24],26:[25],28:[1,27]};
+ for(let n of refs[i]||[])record($('previous'),n);
+ $('controls').hidden=i!==30;$('back').hidden=!i;$('next').textContent=i===30?'Volver al inicio':i?'Siguiente':'Empezar el taller';
+ $('jump').value=i;$('bar').style.width=(i/30*100)+'%';document.querySelector('details').open=false;save();window.scrollTo(0,0)
+}
+$('answer').oninput=e=>{data.answers[data.i]=e.target.value;save()};
+$('next').onclick=()=>show((data.i+1)%steps.length);$('back').onclick=()=>show(Math.max(0,data.i-1));$('jump').onchange=e=>show(Number(e.target.value));
+$('erase').onclick=()=>{if(confirm('¿Borrar todas tus respuestas y dibujos de este navegador?')){data={i:0,answers:{},drawings:{}};show(0)}};
+function journal(){
+ let out=document.createElement('section');for(let i=1;i<steps.length;i++)record(out,i);return out
+}
+$('download').onclick=()=>{
+ const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi bitácora DESPEGA</title><style>body{margin:30px auto;padding:0 20px;max-width:680px;font:18px/1.6 sans-serif;overflow-wrap:anywhere}img{display:block;width:100%;background:#161423}p{white-space:pre-wrap}.record{break-inside:avoid;margin:24px 0}</style><h1>Mi bitácora DESPEGA</h1>'+journal().innerHTML+'</html>';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='Mi-bitacora-DESPEGA.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('print').onclick=()=>{let j=journal();$('previous').append(j);$('entry').hidden=true;window.print();j.remove();$('entry').hidden=false};
+show(data.i);
+</script></body></html>
