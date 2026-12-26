@@ -326,7 +326,7 @@ async function observatorio() {
     const notes = [
       'IA, redes sociales y ventas',
       'Conversación e inglés cotidiano',
-      'Taller y ejercicios de escritura',
+      'Método y bitácora individual',
       'Lectura guiada',
     ];
     return (
@@ -411,7 +411,7 @@ async function observatorio() {
       show(
         stars[n],
         heading +
-          '<p>En el taller de Javier Millán vas a elegir una meta y dedicar media hora a dar el primer paso.</p><a class="extra" href="/despega/">Abrir presentación →</a><br><a class="extra" href="/despega/taller/">Abrir mi bitácora →</a><p>Usa la presentación para guiar al grupo y la bitácora para escribir y dibujar en tu celular. Tus respuestas se guardan en este navegador.</p><p>También puedes practicar por tu cuenta con los 20 ejercicios de escritura.</p><a class="extra" href="https://lareddeluz.com/ejercicios/" target="_blank" rel="noopener">Abrir el cuaderno de ejercicios ↗</a><br><a href="https://lareddeluz.com/despega/" target="_blank" rel="noopener">Conocer el método DESPEGA ↗</a>',
+          '<p>Descubre los siete pasos de DESPEGA con el caso de Ana, que lleva semanas preparando una clase sin invitar a nadie.</p><a class="extra" href="/despega/">Abrir presentación →</a><br><a class="extra" href="/despega/taller/">Abrir mi bitácora →</a><p>Recorre las 20 diapositivas a tu ritmo. En la bitácora puedes aplicar el método a una decisión propia. Tus respuestas se guardan en este navegador.</p><p>También puedes practicar por tu cuenta con los 20 ejercicios de escritura.</p><a class="extra" href="https://lareddeluz.com/ejercicios/" target="_blank" rel="noopener">Abrir el cuaderno de ejercicios ↗</a><br><a href="https://lareddeluz.com/despega/" target="_blank" rel="noopener">Conocer el método DESPEGA ↗</a>',
       );
     else {
       show(
