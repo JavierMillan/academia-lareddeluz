@@ -3,312 +3,477 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DESPEGA · Taller en vivo | Academia La Red de Luz</title>
-<meta name="description" content="Practica los siete pasos de DESPEGA con Javier Millán. Elige una meta y trabaja media hora en tu primer avance.">
+<title>DESPEGA · El método en siete pasos | Academia La Red de Luz</title>
+<meta name="description" content="Descubre cómo aplicar los siete pasos de DESPEGA a una decisión propia con el ejemplo de la primera clase de Ana.">
 <link rel="canonical" href="https://academia.lareddeluz.com/despega/">
 <link rel="icon" href="/assets/imgs/reddeluz.png">
 <link rel="stylesheet" href="assets/motor/deck.css">
 <link rel="stylesheet" href="/assets/observatorio/curso.css">
+
 <style>
 body[data-academy=aquila]{--lesson-title:Spectral,Georgia,serif;--tint:#19140f;--course:#e6a668;--font-body:Inter,sans-serif;--font-display:Spectral,Georgia,serif;--planet:url(/assets/observatorio/mundo-0.webp)}
-#deck .h1{font:500 clamp(34px,5vw,84px)/1.1 Spectral,Georgia,serif;letter-spacing:-.03em;max-width:26ch;text-wrap:balance}
-#deck .lead{max-width:52ch;white-space:pre-line;text-wrap:pretty}
-#deck .task{font-size:clamp(17px,1.7vw,30px);line-height:1.45;max-width:55ch;color:#e4cd85;margin-top:1.3em}
-#deck .paper .task{color:#763e1b}
-#deck .center>*{margin-inline:auto;text-align:center}
-#deck .center .eyebrow{justify-content:center}
-#deck a{display:inline-block;color:var(--course);font:500 1rem/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:5px;margin-top:1.4rem;padding:6px 0}
-#deck .board{display:flex;gap:6vw;margin-top:1.5rem;font:500 clamp(16px,2.4vw,42px) Spectral,Georgia,serif}
-@media(max-width:700px){#deck .h1{font-size:clamp(30px,8vw,44px)}#deck .lead{font-size:18px}#deck .task{font-size:16px}#deck .slide{padding-bottom:92px}}
+@media screen{
+#aquila #deck{height:100vh;height:100dvh;max-width:100%}
+#aquila #deck .slide{display:block;overflow:auto;padding:0;scrollbar-width:thin;overscroll-behavior:contain}
+#aquila .frame{min-height:100%;display:grid;align-content:center;padding:clamp(22px,5vh,80px) 7vw calc(82px + env(safe-area-inset-bottom));gap:3vw;align-items:center}
+#aquila .frame>*{min-width:0;overflow-wrap:anywhere}
+#aquila .symbol{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+#aquila .symbol svg{width:100%;height:auto;display:block;max-height:55vh}
+#aquila h2,#aquila #deck .slide:first-child h1{font:500 clamp(36px,min(5.2vw,8.4vh),88px)/1.08 Spectral,Georgia,serif;letter-spacing:-.035em;max-width:25ch;text-wrap:balance}
+#aquila #deck .slide:first-child h1{font-size:clamp(52px,9vw,150px);color:#e4cd85}
+#aquila .text{max-width:54ch;margin-top:1.1em;font:400 clamp(18px,1.85vw,32px)/1.48 Inter,sans-serif;text-wrap:pretty}
+#aquila .idea{color:#e4cd85;max-width:54ch;font:400 clamp(18px,1.95vw,32px)/1.38 Spectral,Georgia,serif;margin-top:1em}
+#aquila .paper .idea{color:#823f1e}
+#aquila .big .frame{text-align:center;justify-items:center}
+#aquila .big :is(.text,h2){margin-inline:auto}
+#aquila .big .eyebrow{justify-content:center}
+#aquila .byline{margin-top:1.6em;font:16px Spectral,Georgia,serif}
+#aquila .contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;margin-top:4vh}
+#aquila .contrast p{margin-top:.5em}
+#aquila .contrast strong{color:#e4cd85;font:400 clamp(14px,1.2vw,20px) 'JetBrains Mono',monospace}
+#aquila .message .text{max-width:39ch;font:400 clamp(24px,3.1vw,50px)/1.32 Spectral,Georgia,serif}
+#aquila .case h2{color:#e4cd85}
+#aquila .frame a{display:inline-block;margin-top:1.5rem;color:#e4cd85;text-underline-offset:6px;padding-block:.5rem;font:500 18px Inter,sans-serif}
+#aquila .eyebrow{letter-spacing:.18em}
+@media(max-width:760px) and (orientation:portrait){
+#aquila .symbol,#aquila .contrast{grid-template-columns:1fr;gap:2.4vh}
+#aquila .symbol svg{grid-row:1;max-height:min(24svh,48vw)}
+#aquila .frame{padding-inline:6vw}
+#aquila h2{font-size:clamp(30px,8.3vw,49px)}
+#aquila .text,#aquila .idea{font-size:clamp(17px,4.5vw,22px)}
+}
+@media(max-height:520px){
+#aquila .frame{padding:14px 5vw 72px}
+#aquila .eyebrow{margin-bottom:9px}
+#aquila h2{font-size:clamp(25px,4.5vw,34px)}
+#aquila .text,#aquila .idea{font-size:16px;line-height:1.35;margin-top:.65em}
+#aquila .message .text{font-size:20px}
+#aquila .byline{margin-top:.6em}
+#aquila #hint{display:none}
+}
+@media(max-width:500px) and (max-height:620px){#aquila .symbol svg{display:none}#aquila .symbol,#aquila .contrast{grid-template-columns:1fr}}
+}
+@media print{#aquila .symbol svg{max-width:22%;height:auto}#aquila .frame a{color:inherit}}
 </style></head>
-<body data-academy="aquila" data-surface="slides" data-volver="/#aquila" data-volver-texto="‹ Aquila">
+<body id="aquila" data-academy="aquila" data-surface="slides" data-volver="/#aquila" data-volver-texto="‹ Aquila">
 <div id="stage"><div class="deck" id="deck">
-<section class="slide" data-notes="09:30 a 10:00. Recibe al grupo. Prepara hojas, plumas, papelitos, tarjetas de imprevistos y reloj. Deja en cada morral dos luces, brújula, notas adhesivas y bitácora. Invita a abrir la bitácora digital en el celular. Reserva la explicación de la casa para el cierre.">
-<div class="eyebrow">Aquila · Taller en vivo</div>
-<h1 class="mega"><span class="hl">DESPEGA</span></h1>
-<p class="lead wide mt-m">Metodología ágil para soltar la vida que no es tuya</p>
-
-
-<a href="taller/" target="_blank" rel="noopener">Abrir mi bitácora ↗</a>
-<div class="brandmark">Javier Millán · La Red de Luz</div>
-</section>
-<section class="slide center" data-notes="10:00 a 10:08. Pon el reloj a la vista. Avisa a la mitad y recoge las hojas boca abajo. Si preguntan de qué tipo, repite «Una casa». Guarda el propósito para el cierre. En solitario, dobla la hoja y apártala.">
-<div class="eyebrow">Hoja en blanco</div>
-<h2 class="h1">Dibuja una casa</h2>
-<p class="lead wide mt-m">Tienes 3 minutos.</p>
-
-<p class="task">Cuando termines, ponle tu nombre y entrégala.</p>
-
-
-</section>
-<section class="slide center" data-notes="10:08 a 10:11. Recoge dos respuestas antes de hablar del cielo. Propón esta definición para hoy. «Una creencia es algo que das por cierto. A veces lo has repetido tanto que ya ni lo cuestionas». Pregunta cuándo deja de bastar la respuesta «azul».">
-<div class="eyebrow">Conversación</div>
-<h2 class="h1">¿Qué es una creencia?</h2>
-<p class="lead wide mt-m">¿De qué color es el cielo?</p>
-
-<p class="task">¿Y al atardecer?</p>
-
-
-</section>
-<section class="slide paper" data-notes="10:11 a 10:15. Da un minuto en silencio antes de completar las frases en grupo. Pregunta qué decisión han tomado alguna vez por hacerle caso a una de ellas. Si nadie habla, usa un ejemplo tuyo.">
-<div class="eyebrow">Escritura rápida</div>
-<h2 class="h1">¿Cómo termina la frase?</h2>
-<p class="lead wide mt-m">El dinero no crece en…
-Calladito te ves más…
-Más vale malo por conocido que…</p>
-
-<p class="task">Elige una y escribe cuándo la escuchaste por primera vez, si lo recuerdas.</p>
-
-
-</section>
-<section class="slide" data-notes="10:15 a 10:27. Cuenta una ocasión en que llegaste a tu destino sin recordar el trayecto. Pregunta al grupo qué parte de su día pasa así. Dedica los dos minutos finales a escribir.">
-<div class="eyebrow">La historia de Javi</div>
-<h2 class="h1">¿Cuándo ibas en automático?</h2>
-<p class="lead wide mt-m">Piensa en un día que se te fue sin darte cuenta.</p>
-
-<p class="task">Escribe una escena de ese día. ¿Qué estabas haciendo? ¿Dónde tenías la cabeza?</p>
-
-
-</section>
-<section class="slide" data-notes="10:27 a 10:35. Abre con «Para tener dinero hay que romperse el lomo» y «No cuentes tus planes porque no se cumplen». Da seis minutos para escribir. Recoge y mezcla los papeles. Si ensayas solo, revuelve los tuyos.">
-<div class="eyebrow">DESPEGA · Paso 1 de 7 · Diez papelitos</div>
-<h2 class="h1">Descubre tu realidad</h2>
-<p class="lead wide mt-m">Escribe diez frases que has escuchado sobre el dinero, el amor, el trabajo o tu cuerpo.</p>
-
-<p class="task">Una por papelito. Dóblalos sin poner tu nombre.</p>
-
-
-</section>
-<section class="slide center" data-notes="10:35 a 10:45. Pueden cerrar los ojos o mirar un punto fijo. Deja que elijan su embarcación. Describe el sol y las cajas sin abrirlas. Reparte los papeles en los morrales. A mitad del ejercicio invita a apoyar el morral en las piernas. Vuelve a la silla, la tela y la temperatura. Deja un minuto para anotar qué sintieron.">
-<div class="eyebrow">Visualización</div>
-<h2 class="h1">A la deriva</h2>
-<p class="lead wide mt-m">Imagina que despiertas en un barco en medio del mar.</p>
-
-<p class="task">¿Qué llevas a bordo? ¿Qué te pesa?</p>
-
-
-</section>
-<section class="slide" data-notes="10:45 a 10:50. Presenta las dos luces, una propia y otra para regalar. Toma la brújula y pregunta «¿Quién soy cuando nadie me ve?». Reserva las notas adhesivas para después. Evita buscar autores. Si ninguna frase encaja, pueden elegir una que hayan escuchado fuera del taller.">
-<div class="eyebrow">El morral</div>
-<h2 class="h1">¿Qué te tocó cargar?</h2>
-<p class="lead wide mt-m">Abre el morral y lee los papelitos en silencio.</p>
-
-<p class="task">Copia la frase que más reconoces. ¿En qué momento la has repetido tú?</p>
-
-
-</section>
-<section class="slide paper" data-notes="10:50 a 10:57. Usa el GPS que necesita tu ubicación antes de llevarte a Chapultepec. Modela la diferencia entre «Dejé tres mensajes sin responder» y «Soy un desastre». Da cinco minutos de escritura privada y dos para releer.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">Mi punto de partida</h2>
-<p class="lead wide mt-m">Esta semana pasó…
-Lo que me dije en ese momento fue…
-Algo que me gustaría hacer distinto es…</p>
-
-<p class="task">Subraya lo que alguien más habría podido observar.</p>
-
-
-</section>
-<section class="slide" data-notes="10:57 a 11:05. Dibuja en el pizarrón un tablero de coche. Relaciona comida con gasolina, sueño con batería, movimiento con motor y agua con hidratación. Cada quien encierra un aspecto que quiere cuidar. Las calificaciones son privadas.">
-<div class="eyebrow">DESPEGA · Paso 2 de 7 · Bitácora</div>
-<h2 class="h1">Envía calma a tu cuerpo</h2>
-<p class="lead wide mt-m">¿Cómo has comido y dormido esta semana? ¿Cuánto te has movido? ¿Cuánta agua has tomado?</p>
-
-<p class="task">Califica cada aspecto del 1 al 5. El 1 significa que necesita atención y el 5 que te funciona bien.</p>
-
-
-</section>
-<section class="slide paper" data-notes="11:05 a 11:11. Da un minuto para hacer la lista. Comparte algo que tú escuchas seguido y cómo te hace sentir. Deja que anoten qué quieren seguir escuchando y qué quieren cambiar esta semana.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">¿Qué escuchas todos los días?</h2>
-<p class="lead wide mt-m">Anota la canción, la serie y la cuenta que más frecuentaste esta semana.</p>
-
-<p class="task">Elige una. ¿Qué mensaje te repite y cómo te quedas después?</p>
-
-
-</section>
-<section class="slide center" data-notes="11:11 a 11:22. Guía seis minutos con pausas. Recorre pies, piernas, abdomen, pecho, hombros y cara. Luego dirige la atención a los sonidos del lugar. Pueden mantener los ojos abiertos. Deja cinco minutos para escribir y elegir un cuidado pequeño para hoy. También vale anotar que nada cambió.">
-<div class="eyebrow">Pausa guiada</div>
-<h2 class="h1">¿Qué notas en tu cuerpo?</h2>
-<p class="lead wide mt-m">Apoya los pies en el piso. Deja que el aire entre y salga a tu ritmo.</p>
-
-<p class="task">Al terminar, escribe qué notas ahora y qué necesitas.</p>
-
-
-</section>
-<section class="slide" data-notes="11:22 a 11:32. Coloca el bote en el centro. Cuenta cómo ir a un café en lugar del bar habitual puede cambiar a quién conoces. Da tiempo para revisar los diez papeles. Si alguien duda, puede apartar la frase para revisarla después.">
-<div class="eyebrow">DESPEGA · Paso 3 de 7 · El morral</div>
-<h2 class="h1">Selecciona tus tesoros</h2>
-<p class="lead wide mt-m">Lee cada frase y pregúntate si te acerca a la persona que quieres ser.</p>
-
-<p class="task">Guarda las que te sirven, rompe las que quieres soltar y aparta las que vas a reescribir.</p>
-
-
-</section>
-<section class="slide paper" data-notes="11:32 a 11:42. Presenta el ejemplo como una posibilidad. Pide que copien una frase, escriban una versión que sí les resulte creíble y anoten una habilidad o experiencia que la respalde. Cierra con «¿Qué harías esta semana si le hicieras caso a tu nueva frase?». Si falta tiempo, omite la ronda oral.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">Una frase que sí te sirve</h2>
-<p class="lead wide mt-m">Antes pensaba que tenía que saberlo todo para enseñar.</p>
-
-<p class="task">Reescribe tu frase. Por ejemplo, «Puedo enseñar algo que ya probé y decir qué sigo aprendiendo».</p>
-
-
-</section>
-<section class="slide center" data-notes="11:42 a 11:52. Destapa la montaña. Prepara el corcho y los plumones para espejo. Avisa dos minutos antes de volver.">
-<div class="eyebrow">Descanso</div>
-<h2 class="h1">Diez minutos de descanso</h2>
-<p class="lead wide mt-m">Estírate, toma agua o sal un rato.</p>
-
-<p class="task">Al volver, ten a la mano tu bitácora y las notas adhesivas.</p>
-
-
-</section>
-<section class="slide" data-notes="11:52 a 11:57. Muestra la montaña y señala dos caminos. Comparte tu meta de llegar a diez mil personas con el taller. Aterrízala en un primer intento. «Esta semana quiero dar una clase de prueba a tres personas».">
-<div class="eyebrow">DESPEGA · Paso 4 de 7 · La montaña</div>
-<h2 class="h1">Planifica tu ruta</h2>
-<p class="lead wide mt-m">Imagina que llegas a la cima. ¿Qué está pasando ahí que hoy todavía no pasa?</p>
-
-<p class="task">Escribe tu meta en una frase.</p>
-
-
-</section>
-<section class="slide paper" data-notes="11:57 a 12:05. Preséntate como Javi y cuenta quién te puso el nombre. Da cuatro minutos para escribir y cuatro para la ronda voluntaria. El grupo responde «Mucho gusto» y repite el nombre. A solas, lee tu frase en voz alta.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">Hola, soy…</h2>
-<p class="lead wide mt-m">Ponle nombre a tu «súper tú» y escribe tres cualidades que te gustaría practicar.</p>
-
-<p class="task">Elige una. ¿Qué harías mañana para ponerla en práctica?</p>
-
-
-</section>
-<section class="slide" data-notes="12:05 a 12:12. Da tres minutos para escribir habilidades y cuatro para convertir una en tarea. Si alguien pone «aprender marketing», pregunta qué podría hacer hoy para invitar a su primera persona.">
-<div class="eyebrow">Notas adhesivas</div>
-<h2 class="h1">¿Qué necesitas saber hacer?</h2>
-<p class="lead wide mt-m">Anota una habilidad por papelito. Elige la que más te ayudaría a empezar.</p>
-
-<p class="task">Para dar mi primera clase necesito explicar una idea. Puedo ensayar con un audio de un minuto.</p>
-
-
-</section>
-<section class="slide" data-notes="12:12 a 12:20. Demuestra con tres notas. Escribir una invitación, preparar un ejercicio y probarlo con alguien. Mueve solo la invitación. Pide dividir cualquier tarea que exceda media hora. Deja ocho minutos para armar el tablero.">
-<div class="eyebrow">Bitácora o espejo</div>
-<h2 class="h1">Tu tablero de trabajo</h2>
-<p class="lead wide mt-m">Traza tres columnas en tu hoja.</p>
-<div class="board"><span>Por hacer</span><span>Haciendo</span><span>Hecho</span></div>
-<p class="task">Escribe tus tareas en «Por hacer» y mueve solo una a «Haciendo».</p>
-
-
-</section>
-<section class="slide paper" data-notes="12:20 a 12:25. Da tres minutos para escribir y dos para revisar. La tarea debe depender de quien la hace. Que Ana responda queda fuera de su control. Deja el reloj listo.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">¿Cómo sabrás que terminaste?</h2>
-<p class="lead wide mt-m">En media hora voy a tener…
-Sabré que terminé cuando…</p>
-
-<p class="task">«Tendré una invitación lista para Ana con el tema, la hora y una pregunta para confirmar».</p>
-
-
-</section>
-<section class="slide" data-notes="12:25 a 12:53. Inicia el cronómetro externo de 30 minutos. Recorre el salón sin interrumpir a quien ya trabaja. Si alguien elige un video, pídele aplicar una idea en su propio borrador. A las 12:53 cambia de pantalla. Protege la media hora completa.">
-<div class="eyebrow">DESPEGA · Paso 5 de 7 · 30 minutos de trabajo</div>
-<h2 class="h1">Ejecuta con foco</h2>
-<p class="lead wide mt-m">Empieza la tarea que pusiste en «Haciendo».</p>
-
-<p class="task">Si te atoras, escribe la primera línea de la versión más sencilla que puedas terminar hoy.</p>
-
-
-</section>
-<section class="slide center" data-notes="12:53 a 12:55. Estos dos minutos son parte de la media hora. Deja que terminen en silencio. Al llegar a las 12:55 pide que miren lo que escribieron antes de empezar.">
-<div class="eyebrow">Últimos 2 minutos</div>
-<h2 class="h1">¿Qué alcanzaste a hacer?</h2>
-<p class="lead wide mt-m">Guarda lo que tienes. Puede ser una hoja, un audio o un mensaje.</p>
-
-<p class="task">Si falta algo, anota exactamente dónde vas a retomar la tarea.</p>
-
-
-</section>
-<section class="slide" data-notes="12:55 a 13:01. Deja dos minutos para registrar el avance y cuatro para compartirlo. Aplaudan cada participación. Quien tenga un borrador puede decir qué parte avanzó y mantener su tarea en «Haciendo».">
-<div class="eyebrow">DESPEGA · Paso 6 de 7 · Bitácora</div>
-<h2 class="h1">Guarda aprendizajes</h2>
-<p class="lead wide mt-m">Completa la frase «Yo hoy…» con algo que puedas mostrar.</p>
-
-<p class="task">Si terminaste tu tarea, mueve el papelito a «Hecho».</p>
-
-
-</section>
-<section class="slide paper" data-notes="13:01 a 13:07. Cuenta brevemente cómo registrabas la cuerda, las sentadillas y las lagartijas. Pregunta cómo verían el avance de una semana a otra. Deja que elijan una medida que puedan registrar sin complicarse.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">¿Qué aprendiste al intentarlo?</h2>
-<p class="lead wide mt-m">¿Qué pasó cuando empezaste?
-¿Qué te ayudó o te estorbó?
-¿Qué probarías la próxima vez?</p>
-
-<p class="task">«Escribí la invitación en diez minutos. Tardé otros veinte en elegir una foto. La próxima vez usaré solo texto».</p>
-
-
-</section>
-<section class="slide" data-notes="13:07 a 13:11. Ofrece tarjetas con cambios de horario, falta de presupuesto, un curso cancelado o una persona que duda de la idea. Pregunta qué parte de la meta sigue siendo importante. Pide que tengan su brújula a mano.">
-<div class="eyebrow">DESPEGA · Paso 7 de 7 · Tarjeta de imprevisto</div>
-<h2 class="h1">Ajusta tu rumbo</h2>
-<p class="lead wide mt-m">Saca una tarjeta. ¿Qué parte del plan se cae si eso pasa mañana?</p>
-
-<p class="task">Si estás practicando a solas, imagina que te cambiaron el horario de trabajo.</p>
-
-
-</section>
-<section class="slide" data-notes="13:11 a 13:14. Pon tres minutos. Si alguien se queda sin ideas, pregunta qué cambiaría si tuviera la mitad del tiempo o si pudiera pedir ayuda. Pide una alternativa concreta.">
-<div class="eyebrow">3 minutos de escritura</div>
-<h2 class="h1">¿Qué otra ruta te sirve?</h2>
-<p class="lead wide mt-m">Tacha el paso que ya no puedes dar. Escribe una alternativa que te acerque a la misma meta.</p>
-
-<p class="task">«Ya no puedo dar la clase en vivo. Voy a grabar el ejercicio y pedirle a Ana que lo pruebe».</p>
-
-
-</section>
-<section class="slide paper" data-notes="13:14 a 13:22. Da cuatro minutos para agendar el paso. Escucha dos ejemplos. A las 13:22 vuelve al primer dibujo.">
-<div class="eyebrow">Bitácora</div>
-<h2 class="h1">Tu siguiente cita contigo</h2>
-<p class="lead wide mt-m">El día ___ a las ___ voy a ___ durante ___ minutos.</p>
-
-<p class="task">¿Qué vas a revisar dentro de una semana para saber si te funcionó?</p>
-
-
-</section>
-<section class="slide center" data-notes="13:22 a 13:30. Pregunta si recuerdan su primer dibujo. Mantén las hojas guardadas y evita mostrar una casa de ejemplo. Da dos minutos para imaginar el día y seis para dibujar. No recortes este cierre.">
-<div class="eyebrow">Otra hoja en blanco</div>
-<h2 class="h1">¿Cómo sería vivir en esa casa?</h2>
-<p class="lead wide mt-m">Piensa en un día cualquiera de la vida que quieres. ¿Qué haces al despertar? ¿Con quién compartes el espacio?</p>
-
-<p class="task">Dibuja la casa donde te gustaría vivir ese día. Tómate tu tiempo.</p>
-
-
-</section>
-<section class="slide paper" data-notes="13:30 a 13:36. Devuelve la primera casa. Deja que cada persona le dé sentido a sus dibujos, aunque sean iguales. Pregunta «¿Qué parte dibujaste porque así aprendiste que era una casa?». Escucha sin interpretar.">
-<div class="eyebrow">Los dos dibujos</div>
-<h2 class="h1">¿Qué elegiste esta vez?</h2>
-<p class="lead wide mt-m">Pon las dos casas juntas. ¿Qué conservaste? ¿Qué cambiaste? ¿Qué apareció sin que lo pensaras?</p>
-
-<p class="task">Escribe una decisión de tu vida que te gustaría volver a tomar con más tiempo.</p>
-
-
-</section>
-<section class="slide" data-notes="13:36 a 13:40. Da dos minutos para escribir. Invita a quien quiera a decir el nombre. Ofrece el grupo de WhatsApp para compartir el paso semanal. Pide permiso antes de tomar la foto frente a los espejos.">
-<div class="eyebrow">La segunda luz</div>
-<h2 class="h1">¿A quién le regalarás tu otra luz?</h2>
-<p class="lead wide mt-m">Escribe su nombre y una frase que te gustaría decirle cuando se la entregues.</p>
-
-<p class="task">Si quieres, comparte su nombre con el grupo.</p>
-
-
-</section>
-<section class="slide center" data-notes="13:40 a 14:00. Agradece al grupo y abre la comida. Al ensayar, registra qué consigna necesitó más explicación y dónde te sobró o faltó tiempo. Si hay que recortar, acorta las anécdotas y conserva la ejecución y las dos casas.">
-<div class="eyebrow">La Red de Luz</div>
-<h2 class="h1">Gracias por estar en esta red</h2>
-<p class="lead wide mt-m">¿Qué vas a contar la próxima semana cuando te preguntemos cómo te fue?</p>
-
-<p class="task">Descarga tu bitácora antes de salir.</p>
-<a href="taller/" target="_blank" rel="noopener">Abrir mi bitácora ↗</a>
-
-</section>
-</div></div>
-<script src="assets/motor/deck.js" defer></script>
-</body></html>
+<section class="slide cover" data-notes="La presentación se puede leer de corrido. La bitácora al final te permite aplicar las siete etapas a una decisión propia."><div class="frame "><div>
+<div class="eyebrow">Aquila · Javier Millán</div>
+<h1>DESPEGA</h1><p class="text">Metodología ágil para soltar la vida que no es tuya</p>
+<p class="byline">La Red de Luz</p></div></div></section>
+<section class="slide big" data-notes="Imagina que por fin recibes un ascenso y descubres que lo que más extrañas es el tiempo para crear. La meta pudo tener sentido antes. Ahora puedes volver a elegir."><div class="frame "><div>
+<div class="eyebrow">El punto de partida</div>
+<h2>¿De quién era la meta que acabas de cumplir?</h2>
+<p class="text">A veces llegas justo a donde te propusiste y descubres que llevabas años siguiendo el plan de alguien más.</p>
+</div></div></section>
+<section class="slide paper" data-notes="Una regla como «más vale malo por conocido» puede protegerte en una ocasión y frenarte en otra. La pregunta es cuándo dejó de servirte."><div class="frame "><div>
+<div class="eyebrow">Lo que damos por hecho</div>
+<h2>¿De qué color es el cielo?</h2>
+<p class="text">«Azul» parece una respuesta obvia. Al atardecer, esa misma respuesta se queda corta.</p>
+<p class="idea">Con las creencias pasa algo parecido. Una idea que te sirvió en otro momento puede limitar lo que ves hoy.</p></div></div></section>
+<section class="slide normal" data-notes="En un ciclo corto tomas una decisión, pruebas algo y revisas el resultado. Eso te permite cambiar el plan mientras aún estás aprendiendo."><div class="frame "><div>
+<div class="eyebrow">El método</div>
+<h2>Una decisión a la vez</h2>
+<p class="text">DESPEGA toma una idea del trabajo ágil. Puedes probar un cambio pequeño, observar qué pasó y usar esa información para decidir qué sigue.</p>
+<p class="idea">El ciclo puede durar una semana. La meta puede tardar mucho más.</p></div></div></section>
+<section class="slide case" data-notes="Ana es un personaje ficticio. Su caso muestra cómo una tarea que al principio era útil puede terminar ocupando todo el tiempo disponible."><div class="frame "><div>
+<div class="eyebrow">Caso ilustrativo · Ana</div>
+<h2>Tres semanas preparando una clase</h2>
+<p class="text">Ana quiere enseñar a pequeños negocios a calcular sus precios. Ya tiene 40 diapositivas y sigue cambiando la portada.</p>
+<p class="idea">Todavía no ha invitado a nadie.</p></div></div></section>
+<section class="slide step-art" data-notes="Si dos personas vieran el mismo correo, podrían coincidir en su fecha y tener explicaciones distintas sobre por qué nadie respondió."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 01 / 07</div>
+<h2>Descubre tu realidad</h2>
+<p class="text">Un hecho describe lo que pasó. La interpretación es la historia que te cuentas para explicarlo.</p>
+<p class="idea">Separarlos te permite ver qué puedes cambiar.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art1clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art1font_2_43" d="M.037994386 0V.009994507H.050994874C.105662029 .009994507 .1329956 .033996583 .1329956 .08200073V.6360016C.1329956 .6813304 .105662029 .70399478 .050994874 .70399478H.037994386V.7140045H.34399415C.44732667 .7140045 .5274913 .6830037 .5844879 .6210022 .64149478 .5590007 .66999819 .47133384 .66999819 .3580017 .66999819 .2853292 .65783187 .22215779 .63349917 .16848755 .60916647 .11482748 .57299807 .07332865 .5249939 .04399109 .4769999 .014663696 .41666667 0 .34399415 0H.037994386M.32099916 .009994507C.4043325 .009994507 .4648336 .03749593 .50250247 .09249878 .5401713 .14750164 .55900576 .23600261 .55900576 .3580017 .55900576 .47932945 .5403392 .56732687 .503006 .621994 .46567283 .6766612 .40533958 .70399478 .32200624 .70399478H.23399353V.009994507H.32099916Z"/>
+</defs>
+<g clip-path="url(#art1clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M125 626C220 731 380 731 475 626 380 521 220 521 125 626"/>
+<use data-text="D" xlink:href="#art1font_2_43" transform="matrix(290,0,0,-290,120.58501,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide pair" data-notes="La primera frase expresa una duda. La segunda muestra algo que Ana puede cambiar. Nadie ha rechazado la clase porque aún no ha recibido una invitación."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>¿Qué sabe Ana con certeza?</h2>
+<div class="contrast"><div><strong>Interpretación</strong><p class="text">«Todavía no estoy lista para enseñar».</p></div><div><strong>Hecho</strong><p class="text">«Tengo la clase preparada y no he enviado ninguna invitación».</p></div></div></div></div></section>
+<section class="slide step-art" data-notes="Una señal física puede servirte de recordatorio para hacer una pausa. Puedes seguir sintiendo nervios y elegir qué hacer después."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 02 / 07</div>
+<h2>Envía calma a tu cuerpo</h2>
+<p class="text">La tensión puede ser la primera pista de que estás a punto de reaccionar por costumbre.</p>
+<p class="idea">Una pausa te da tiempo para elegir tu respuesta.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art2clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art2font_2_44" d="M.037994386 0V.009994507H.050994874C.105662029 .009994507 .1329956 .033996583 .1329956 .08200073V.6360016C.1329956 .6813304 .105662029 .70399478 .050994874 .70399478H.037994386V.7140045H.54100039L.5469971 .53900149H.53700259L.53500369 .5720062C.53233847 .6220042 .52083846 .6564992 .50050356 .67549136 .48016868 .6944936 .44466654 .70399478 .3939972 .70399478H.23399353V.3789978H.4850006V.3690033H.23399353V.009994507H.41900636C.45500694 .009994507 .4836731 .01399231 .5050049 .021987915 .52633669 .029993693 .54183456 .04366048 .5514984 .06298828 .5611623 .082326259 .5669963 .108662929 .56900027 .14199829L.57099917 .17500305H.58099368L.5740051 0H.037994386Z"/>
+</defs>
+<g clip-path="url(#art2clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M125 626 126 627.0769 127 628.1524 128 629.2251 129 630.2937 130 631.3567 131 632.4128 132 633.4607 133 634.4989 134 635.5262 135 636.5412 136 637.5427 137 638.5292 138 639.4996 139 640.4526 140 641.387 141 642.3015 142 643.195 143 644.0664 144 644.9145 145 645.7382 146 646.5364 147 647.3082 148 648.0525 149 648.7684 150 649.4549 151 650.1113 152 650.7365 153 651.3298 154 651.8905 155 652.4179 156 652.9111 157 653.3697 158 653.793 159 654.1805 160 654.5317 161 654.8461 162 655.1233 163 655.363 164 655.5648 165 655.7285 166 655.8539 167 655.9408 168 655.9891 169 655.9988 170 655.9698 171 655.9022 172 655.796 173 655.6514 174 655.4686 175 655.2478 176 654.9894 177 654.6935 178 654.3607 179 653.9913 180 653.5858 181 653.1448 182 652.6688 183 652.1584 184 651.6143 185 651.0372 186 650.4278 187 649.7869 188 649.1154 189 648.4141 190 647.6838 191 646.9257 192 646.1405 193 645.3294 194 644.4934 195 643.6336 196 642.751 197 641.8468 198 640.9222 199 639.9784 200 639.0165 201 638.0379 202 637.0437 203 636.0354 204 635.014 205 633.9811 206 632.9379 207 631.8857 208 630.826 209 629.76 210 628.6892 211 627.6149 212 626.5385 213 625.4615 214 624.3851 215 623.3108 216 622.24 217 621.174 218 620.1143 219 619.0621 220 618.0189 221 616.986 222 615.9646 223 614.9563 224 613.9621 225 612.9835 226 612.0216 227 611.0778 228 610.1532 229 609.249 230 608.3664 231 607.5066 232 606.6706 233 605.8595 234 605.0743 235 604.3162 236 603.5859 237 602.8846 238 602.2131 239 601.5722 240 600.9628 241 600.3857 242 599.8416 243 599.3312 244 598.8552 245 598.4142 246 598.0087 247 597.6393 248 597.3065 249 597.0106 250 596.7522 251 596.5314 252 596.3486 253 596.204 254 596.0978 255 596.0302 256 596.0012 257 596.0109 258 596.0592 259 596.1461 260 596.2715 261 596.4352 262 596.637 263 596.8767 264 597.1539 265 597.4683 266 597.8195 267 598.207 268 598.6303 269 599.0889 270 599.5821 271 600.1095 272 600.6702 273 601.2635 274 601.8887 275 602.5451 276 603.2316 277 603.9475 278 604.6918 279 605.4636 280 606.2618 281 607.0855 282 607.9336 283 608.805 284 609.6985 285 610.613 286 611.5474 287 612.5004 288 613.4708 289 614.4573 290 615.4588 291 616.4738 292 617.5011 293 618.5393 294 619.5872 295 620.6433 296 621.7063 297 622.7749 298 623.8476 299 624.9231 300 626 301 627.0769 302 628.1524 303 629.2251 304 630.2937 305 631.3567 306 632.4128 307 633.4607 308 634.4989 309 635.5262 310 636.5412 311 637.5427 312 638.5292 313 639.4996 314 640.4526 315 641.387 316 642.3015 317 643.195 318 644.0664 319 644.9145 320 645.7382 321 646.5364 322 647.3082 323 648.0525 324 648.7684 325 649.4549 326 650.1113 327 650.7365 328 651.3298 329 651.8905 330 652.4179 331 652.9111 332 653.3697 333 653.793 334 654.1805 335 654.5317 336 654.8461 337 655.1233 338 655.363 339 655.5648 340 655.7285 341 655.8539 342 655.9408 343 655.9891 344 655.9988 345 655.9698 346 655.9022 347 655.796 348 655.6514 349 655.4686 350 655.2478 351 654.9894 352 654.6935 353 654.3607 354 653.9913 355 653.5858 356 653.1448 357 652.6688 358 652.1584 359 651.6143 360 651.0372 361 650.4278 362 649.7869 363 649.1154 364 648.4141 365 647.6838 366 646.9257 367 646.1405 368 645.3294 369 644.4934 370 643.6336 371 642.751 372 641.8468 373 640.9222 374 639.9784 375 639.0165 376 638.0379 377 637.0437 378 636.0354 379 635.014 380 633.9811 381 632.9379 382 631.8857 383 630.826 384 629.76 385 628.6892 386 627.6149 387 626.5385 388 625.4615 389 624.3851 390 623.3108 391 622.24 392 621.174 393 620.1143 394 619.0621 395 618.0189 396 616.986 397 615.9646 398 614.9563 399 613.9621 400 612.9835 401 612.0216 402 611.0778 403 610.1532 404 609.249 405 608.3664 406 607.5066 407 606.6706 408 605.8595 409 605.0743 410 604.3162 411 603.5859 412 602.8846 413 602.2131 414 601.5722 415 600.9628 416 600.3857 417 599.8416 418 599.3312 419 598.8552 420 598.4142 421 598.0087 422 597.6393 423 597.3065 424 597.0106 425 596.7522 426 596.5314 427 596.3486 428 596.204 429 596.0978 430 596.0302 431 596.0012 432 596.0109 433 596.0592 434 596.1461 435 596.2715 436 596.4352 437 596.637 438 596.8767 439 597.1539 440 597.4683 441 597.8195 442 598.207 443 598.6303 444 599.0889 445 599.5821 446 600.1095 447 600.6702 448 601.2635 449 601.8887 450 602.5451 451 603.2316 452 603.9475 453 604.6918 454 605.4636 455 606.2618 456 607.0855 457 607.9336 458 608.805 459 609.6985 460 610.613 461 611.5474 462 612.5004 463 613.4708 464 614.4573 465 615.4588 466 616.4738 467 617.5011 468 618.5393 469 619.5872 470 620.6433 471 621.7063 472 622.7749 473 623.8476 474 624.9231 475 626"/>
+<use data-text="E" xlink:href="#art2font_2_44" transform="matrix(290,0,0,-290,135.665,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide case" data-notes="Corregir la portada era una tarea cómoda porque Ana sabía hacerla. Ahora entiende qué le preocupa y puede definir qué está en condiciones de enseñar."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>El momento antes de enviar</h2>
+<p class="text">Ana abre el chat y aprieta la mandíbula. Enseguida piensa en corregir otra diapositiva.</p>
+<p class="idea">Se da un momento y reconoce qué le preocupa. «¿Y si me preguntan algo que no sé?»</p></div></div></section>
+<section class="slide step-art" data-notes="Preparar bien una clase ayuda. Exigirte conocer todas las respuestas antes de invitar a alguien puede detenerte."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 03 / 07</div>
+<h2>Selecciona tus tesoros</h2>
+<p class="text">Tus tesoros son las habilidades, experiencias y relaciones que pueden ayudarte a dar el siguiente paso.</p>
+<p class="idea">¿Qué sabes hacer que hoy te serviría volver a usar?</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art3clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art3font_2_58" d="M.2579956-.009994507C.19199626-.009994507 .14049785 .003168742 .103500369 .02949524 .06650289 .05583191 .04800415 .08866882 .04800415 .12800598 .04800415 .17466736 .07200114 .19799805 .11999512 .19799805 .120666507 .13267009 .13283284 .08333842 .15649414 .05000305 .1801656 .016667685 .21633403 0 .2649994 0 .30766297 0 .3421631 .012496948 .36849977 .037490846 .39483644 .062494916 .40800477 .09932963 .40800477 .147995 .40800477 .17799378 .40250144 .20232646 .39149476 .22099304 .38049827 .23965962 .36283366 .25649516 .33850099 .27149964 .3141683 .28650413 .28233338 .30300395 .24299622 .32099916 .22233582 .33099876 .20117188 .3418325 .1795044 .35350038 .15783692 .36516825 .13783264 .37916566 .11949158 .39549256 .10116068 .41182963 .08649699 .43182884 .07550049 .4554901 .06450399 .4791616 .059005739 .5073293 .059005739 .5399933 .059005739 .60000106 .07817078 .6456706 .116500858 .67700198 .15483094 .7083333 .20599874 .723999 .27000428 .723999 .30933128 .723999 .3434957 .7186635 .37249757 .70799258 .40149943 .6973317 .42416383 .68333438 .44049073 .66600039 .4568278 .6486664 .46499635 .6296641 .46499635 .60899356 .46499635 .5896657 .45766197 .5744985 .44299317 .5634918 .42833457 .5524953 .40933738 .5469971 .3860016 .5469971 .3860016 .60233566 .3769989 .64400228 .35899354 .6719971 .34099833 .700002 .31099955 .7140045 .2689972 .7140045 .23033142 .7140045 .19949849 .7023366 .17649842 .67900088 .15349834 .6556651 .14199829 .6213328 .14199829 .576004 .14199829 .5433299 .147995 .5169932 .1599884 .49699403 .17199199 .47699485 .19016011 .4598287 .2144928 .4454956 .23883565 .4311625 .26933799 .41532899 .30599977 .397995 .3393351 .382665 .37016807 .3666636 .39849855 .34999085 .426829 .33332826 .44966126 .31232707 .46699525 .2869873 .48432923 .2616577 .49299623 .22832744 .49299623 .18699646 .49299623 .12632752 .4724935 .07832845 .43148805 .042999269 .39049278 .0076700847 .33266197-.009994507 .2579956-.009994507Z"/>
+</defs>
+<g clip-path="url(#art3clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M300 786 468 626 300 466 132 626Z"/>
+<use data-text="S" xlink:href="#art3font_2_58" transform="matrix(290,0,0,-290,147.12,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide paper" data-notes="La experiencia con su hermana le permite acotar la promesa. Ana puede compartir su hoja de costos sin presentarse como especialista en todos los temas de un negocio."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>Una regla que puede cambiar</h2>
+<p class="text">«Para enseñar tengo que saberlo todo».</p>
+<p class="idea">Ana ya ayudó a su hermana a calcular el costo de un pedido. Puede enseñar ese cálculo y decir con claridad qué preguntas quedan fuera de la clase.</p></div></div></section>
+<section class="slide step-art" data-notes="Una meta da dirección. El tiempo disponible y lo que ya sabes hacer determinan la primera prueba."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 04 / 07</div>
+<h2>Planifica tu ruta</h2>
+<p class="text">Una meta le da dirección al proyecto. Un plan corto define qué vas a probar primero y cómo sabrás si funcionó.</p>
+<p class="idea">La primera prueba debe caber en la semana que realmente tienes.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art4clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art4font_2_55" d="M.037994386 0V.009994507H.050994874C.105662029 .009994507 .1329956 .033996583 .1329956 .08200073V.6360016C.1329956 .6813304 .105662029 .70399478 .050994874 .70399478H.037994386V.7140045H.31900025C.40300498 .7140045 .4650065 .6955007 .5050049 .65849307 .54500326 .62149557 .56500247 .5703328 .56500247 .5050049 .56500247 .46566773 .5565033 .42866517 .539505 .3939972 .5225067 .35932923 .494339 .33132936 .45500184 .30999757 .41566468 .28866578 .36299644 .27799989 .29699708 .27799989H.23399353V.08200073C.23399353 .033996583 .26132713 .009994507 .31599427 .009994507H.32899476V0H.037994386M.28700257 .28799439C.34833274 .28799439 .3919983 .3043264 .41799928 .33699037 .44400025 .36966453 .45700074 .42433677 .45700074 .5010071 .45700074 .5743306 .445165 .6264903 .42149354 .65748599 .39783225 .6884918 .3580017 .70399478 .30200196 .70399478H.23399353V.28799439H.28700257Z"/>
+</defs>
+<g clip-path="url(#art4clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M155 488C440 526 160 661 445 758"/>
+<use data-text="P" xlink:href="#art4font_2_55" transform="matrix(290,0,0,-290,138.42,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide case" data-notes="La pregunta decide qué incluir. Si una diapositiva no ayuda a completar el cálculo, puede esperar."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>Una clase de veinte minutos</h2>
+<p class="text">El jueves, Ana probará su hoja de costos con tres personas que venden por encargo.</p>
+<p class="idea">¿Podrán calcular el costo de un pedido sin que Ana les dicte cada paso?</p></div></div></section>
+<section class="slide step-art" data-notes="El tablero tiene tres columnas. Por hacer, Haciendo y Hecho. Enviar la invitación depende de Ana. La asistencia depende de cada invitado."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 05 / 07</div>
+<h2>Ejecuta con foco</h2>
+<p class="text">El trabajo avanza cuando eliges una tarea concreta y le das tiempo suficiente para terminarla.</p>
+<p class="idea">El tablero distingue lo pendiente, lo que estás haciendo y lo que ya terminaste.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art5clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art5font_2_44" d="M.037994386 0V.009994507H.050994874C.105662029 .009994507 .1329956 .033996583 .1329956 .08200073V.6360016C.1329956 .6813304 .105662029 .70399478 .050994874 .70399478H.037994386V.7140045H.54100039L.5469971 .53900149H.53700259L.53500369 .5720062C.53233847 .6220042 .52083846 .6564992 .50050356 .67549136 .48016868 .6944936 .44466654 .70399478 .3939972 .70399478H.23399353V.3789978H.4850006V.3690033H.23399353V.009994507H.41900636C.45500694 .009994507 .4836731 .01399231 .5050049 .021987915 .52633669 .029993693 .54183456 .04366048 .5514984 .06298828 .5611623 .082326259 .5669963 .108662929 .56900027 .14199829L.57099917 .17500305H.58099368L.5740051 0H.037994386Z"/>
+</defs>
+<g clip-path="url(#art5clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M300 451V801M265 756 300 801 335 756"/>
+<use data-text="E" xlink:href="#art5font_2_44" transform="matrix(290,0,0,-290,135.665,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide message" data-notes="El borrador cambió varias veces. Solo después de enviarlo pudo Ana conocer la disponibilidad de las otras personas."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>La invitación que Ana sí envió</h2>
+<p class="text">«Sofi, ¿tienes veinte minutos el jueves? Quiero probar una hoja para calcular cuánto te cuesta un pedido. ¿Lo intentamos con uno de los tuyos?»</p>
+<p class="idea">Ana adaptó la invitación para tres personas. Dos aceptaron.</p></div></div></section>
+<section class="slide step-art" data-notes="El número de asistentes responde a una pregunta. Saber si alguien pudo completar el cálculo responde a otra. La segunda orienta la mejora de la clase."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 06 / 07</div>
+<h2>Guarda aprendizajes</h2>
+<p class="text">Al terminar una prueba, compara lo que esperabas con lo que ocurrió.</p>
+<p class="idea">Un resultado describe ese intento. Todavía puedes investigar por qué salió así.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art6clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art6font_2_46" d="M.40100099-.009994507C.32366944-.009994507 .25950114 .0053354899 .2084961 .035995485 .15750122 .06666565 .11950175 .10949707 .09449768 .16448975 .069503787 .2194926 .057006837 .28399659 .057006837 .3580017 .057006837 .43000285 .06933594 .49349977 .09399414 .54849246 .118662517 .6034953 .15616353 .64649459 .20649719 .67749026 .25683085 .7084961 .32033286 .723999 .39700318 .723999 .47099815 .723999 .5279948 .7138316 .56799319 .6934967 .6080017 .6731618 .628006 .6469981 .628006 .6150055 .628006 .59233096 .6208394 .5751597 .60650637 .5634918 .5921733 .5518341 .56833907 .54467269 .53500369 .54200747 .53500369 .60399886 .5241699 .64816287 .50250247 .6744995 .48083497 .7008362 .44433595 .7140045 .39300538 .7140045 .33899943 .7140045 .2954966 .70216879 .26249696 .6784973 .22949727 .654836 .2054952 .61683657 .19049073 .5644989 .17549642 .51216128 .16799927 .44332887 .16799927 .3580017 .16799927 .27200318 .17633057 .20283509 .19299317 .15049744 .20966594 .09816996 .2363332 .060002645 .272995 .035995485 .30966697 .011998494 .3576711 0 .41700746 0 .43633525 0 .45499674 .0015004476 .47299195 .004501343 .4909973 .007502238 .5069987 .011001587 .5209961 .01499939V.2519989C.5209961 .29733787 .4936625 .32000733 .43899537 .32000733H.43499757V.33000184H.6950073V.32000733H.69099429C.6649933 .32000733 .646993 .31400553 .6369934 .30200196 .62699386 .28999839 .621994 .27199809 .621994 .2480011V.035995485C.5886688 .020665488 .55433657 .009165446 .5189972 .0014953613 .483668-.006164551 .44433595-.009994507 .40100099-.009994507Z"/>
+</defs>
+<g clip-path="url(#art6clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M120 531 210 596 290 576 380 674 475 726"/>
+<use data-text="G" xlink:href="#art6font_2_46" transform="matrix(290,0,0,-290,122.47,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide pair2" data-notes="Que falte una casilla es una pista. La única manera de saber si agregarla ayuda es hacer otra prueba."><div class="frame "><div>
+<div class="eyebrow">El caso de Ana</div>
+<h2>El costo que faltaba</h2>
+<div class="contrast"><div><strong>Lo que ocurrió</strong><p class="text">Las dos personas sumaron los ingredientes. Ambas dejaron fuera el empaque.</p></div><div><strong>La siguiente pregunta</strong><p class="text">La hoja no tenía un espacio para el empaque. Ana quiere averiguar si agregarlo ayuda.</p></div></div></div></div></section>
+<section class="slide step-art" data-notes="Repetir una prueba tiene sentido cuando sabes qué quieres averiguar. Para Ana, es el efecto de mencionar el empaque en la hoja."><div class="frame symbol"><div>
+<div class="eyebrow">DESPEGA · 07 / 07</div>
+<h2>Ajusta tu rumbo</h2>
+<p class="text">Ajustar empieza por decidir qué vale la pena conservar y qué conviene cambiar en el siguiente intento.</p>
+<p class="idea">Cambiar una sola cosa facilita reconocer si ayudó.</p></div><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452" height="452" viewBox="0 0 452 452">
+<defs>
+<clipPath id="art7clip_1">
+<path transform="matrix(1,0,0,-1,-74,852)" d="M74 400H526V852H74Z" clip-rule="evenodd"/>
+</clipPath>
+<path id="art7font_2_40" d="M0 0V.009994507H.029006958C.050338746 .009994507 .06716919 .015660605 .07949829 .026992798 .09183756 .038335165 .103006999 .058670045 .11300659 .08799744L.33099366 .7140045H.38200379L.6329956 .06300354C.64033 .043004354 .6483307 .029169718 .6569977 .021499634 .6656647 .013829549 .6773326 .009994507 .69200137 .009994507H.70500186V0H.42999269V.009994507H.45300294C.47833253 .009994507 .49666343 .012995402 .5079956 .018997193 .5193278 .024998984 .5249939 .035664876 .5249939 .050994874 .5249939 .05633545 .5243276 .06283569 .522995 .070495609 .5216624 .07816569 .5193329 .08633423 .51600649 .09500122L.45500184 .2590027H.18400574L.1289978 .102005008C.12299601 .08533224 .11999512 .070999149 .11999512 .059005739 .11999512 .041000368 .1279958 .028330485 .14399719 .020996094 .15999858 .013661702 .18566387 .009994507 .22099304 .009994507H.2440033V0H0M.18699646 .2689972H.45100404L.37800599 .46400453C.352005 .5313365 .33133445 .59133407 .31599427 .6439972 .31000266 .6246694 .30433656 .60716757 .29899598 .5914917 .29366557 .575826 .28816734 .559494 .28250123 .5424957 .2768351 .52549746 .26966859 .5049998 .2610016 .4810028L.18699646 .2689972Z"/>
+</defs>
+<g clip-path="url(#art7clip_1)">
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M384 626C384 672.3919 346.3919 710 300 710 253.6081 710 216 672.3919 216 626 216 579.6081 253.6081 542 300 542 346.3919 542 384 579.6081 384 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M424 626C424 694.4833 368.4833 750 300 750 231.5167 750 176 694.4833 176 626 176 557.5167 231.5167 502 300 502 368.4833 502 424 557.5167 424 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M469 626C469 719.3361 393.3361 795 300 795 206.6639 795 131 719.3361 131 626 131 532.6639 206.6639 457 300 457 393.3361 457 469 532.6639 469 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b68949" d="M488 626C488 729.8295 403.8295 814 300 814 196.1705 814 112 729.8295 112 626 112 522.1705 196.1705 438 300 438 403.8295 438 488 522.1705 488 626"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M75 626H525"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#805f2b" d="M300 433V819"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M480 626H488"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 672.5874 481.5941 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 716 462.8128 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 753.2792 432.9361 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 781.8846 394 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 799.8666 348.658 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 806V814"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 799.8666 251.342 807.5941"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 781.8846 206 788.8128"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 753.2792 167.0639 758.9361"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 716 137.1872 720"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 672.5874 118.4059 674.658"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M120 626H112"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M126.1334 579.4126 118.4059 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M144.1154 536 137.1872 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M172.7208 498.7208 167.0639 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M210 470.1154 206 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M253.4126 452.1334 251.342 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M300 446V438"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M346.5874 452.1334 348.658 444.4059"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M390 470.1154 394 463.1872"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M427.2792 498.7208 432.9361 493.0639"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M455.8846 536 462.8128 532"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#9a7334" d="M473.8666 579.4126 481.5941 577.342"/>
+<path transform="matrix(1,0,0,-1,-74,852)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e4cd85" d="M312 626 312.4074 626.3909 312.8016 626.8074 313.1815 627.2492 313.5459 627.7156 313.8936 628.2061 314.2234 628.7202 314.5342 629.2572 314.8249 629.8164 315.0944 630.3969 315.3417 630.9982 315.5657 631.6192 315.7653 632.2592 315.9398 632.9171 316.088 633.5921 316.2092 634.2831 316.3025 634.9891 316.367 635.709 316.402 636.4417 316.4067 637.1859 316.3805 637.9406 316.3227 638.7045 316.2328 639.4763 316.1101 640.2549 315.9541 641.0387 315.7645 641.8267 315.5407 642.6173 315.2826 643.4092 314.9897 644.201 314.6618 644.9913 314.2988 645.7787 313.9005 646.5618 313.4668 647.339 312.9978 648.109 312.4934 648.8702 311.9538 649.6213 311.379 650.3606 310.7694 651.0869 310.1252 651.7985 309.4466 652.4941 308.7342 653.1721 307.9884 653.8311 307.2095 654.4698 306.3983 655.0865 305.5553 655.6801 304.6812 656.249 303.7767 656.7918 302.8426 657.3073 301.8797 657.7941 300.889 658.2509 299.8714 658.6764 298.8278 659.0695 297.7594 659.4288 296.6672 659.7532 295.5524 660.0415 294.4162 660.2927 293.2599 660.5058 292.0846 660.6796 290.8918 660.8132 289.6829 660.9057 288.4592 660.9562 287.2222 660.9638 285.9735 660.9279 284.7144 660.8476 283.4467 660.7223 282.1719 660.5513 280.8917 660.3341 279.6076 660.0702 278.3214 659.7591 277.0348 659.4005 275.7495 658.994 274.4673 658.5393 273.1899 658.0363 271.9192 657.4848 270.6568 656.8847 269.4047 656.2361 268.1646 655.5389 266.9384 654.7934 265.7278 653.9997 264.5348 653.158 263.3611 652.2687 262.2086 651.3322 261.0791 650.3489 259.9743 649.3194 258.8962 648.2443 257.8464 647.1242 256.8267 645.9598 255.839 644.7521 254.8849 643.5017 253.9661 642.2098 253.0843 640.8771 252.2411 639.5049 251.4383 638.0943 250.6773 636.6463 249.9597 635.1624 249.2871 633.6437 248.6609 632.0918 248.0826 630.5079 247.5534 628.8936 247.0749 627.2504 246.6483 625.5799 246.2747 623.8838 245.9555 622.1638 245.6918 620.4216 245.4845 618.6591 245.3348 616.878 245.2436 615.0803 245.2118 613.2678 245.2403 611.4426 245.3297 609.6067 245.4809 607.7621 245.6944 605.9109 245.9708 604.0552 246.3105 602.1971 246.7141 600.3389 247.1819 598.4826 247.714 596.6305 248.3108 594.7848 248.9723 592.9478 249.6985 591.1217 250.4895 589.3089 251.3452 587.5114 252.2652 585.7318 253.2493 583.9721 254.2973 582.2348 255.4086 580.5221 256.5827 578.8362 257.819 577.1795 259.1169 575.5542 260.4756 573.9625 261.8942 572.4067 263.3718 570.8889 264.9074 569.4114 266.5 567.9763 268.1484 566.5857 269.8513 565.2417 271.6074 563.9465 273.4154 562.7019 275.2737 561.51 277.181 560.3728 279.1354 559.2921 281.1354 558.2698 283.1792 557.3077 285.2649 556.4075 287.3908 555.571 289.5548 554.7997 291.7549 554.0952 293.9891 553.4591 296.2552 552.8928 298.551 552.3977 300.8743 551.9751 303.2228 551.6262 305.5941 551.3522 307.9858 551.1541 310.3955 551.0331 312.8207 550.99 315.2588 551.0257 317.7073 551.141 320.1636 551.3364 322.6251 551.6128 325.089 551.9705 327.5527 552.4099 330.0135 552.9315 332.4686 553.5355 334.9153 554.222 337.3507 554.991 339.7722 555.8427 342.1768 556.7767 344.5619 557.793 346.9246 558.8911 349.262 560.0708 351.5715 561.3314 353.8502 562.6724 356.0953 564.093 358.3041 565.5926 360.4738 567.1702 362.6017 568.8248 364.685 570.5553 366.7212 572.3606 368.7075 574.2393 370.6413 576.1903 372.52 578.2119 374.3412 580.3026 376.1022 582.4609 377.8008 584.685 379.4343 586.973 381.0006 589.3231 382.4972 591.7334 383.9221 594.2016 385.2729 596.7258 386.5476 599.3036 387.7441 601.9328 388.8605 604.611 389.8949 607.3357 390.8454 610.1044 391.7103 612.9145 392.4879 615.7634 393.1766 618.6484 393.775 621.5666 394.2815 624.5152 394.695 627.4913 395.0142 630.492 395.2379 633.5142 395.365 636.555 395.3948 639.6112 395.3262 642.6796 395.1586 645.7572 394.8913 648.8407 394.5238 651.9268 394.0557 655.0123 393.4866 658.094 392.8163 661.1684 392.0447 664.2324 391.1719 667.2824 390.1979 670.3152 389.1229 673.3275 387.9473 676.3158 386.6716 679.2768 385.2963 682.2072 383.822 685.1036 382.2496 687.9626 380.5799 690.781 378.814 693.5554 376.953 696.2826 374.9981 698.9593 372.9506 701.5823 370.8121 704.1484 368.584 706.6545 366.2681 709.0975 363.866 711.4743 361.3798 713.7819 358.8113 716.0174 356.1627 718.1779 353.4362 720.2604 350.634 722.2624 347.7585 724.1809 344.8123 726.0135 341.7978 727.7576 338.7178 729.4106 335.575 730.9701 332.3722 732.4339 329.1124 733.7998 325.7986 735.0655 322.4339 736.229 319.0214 737.2884 315.5643 738.2418 312.066 739.0874 308.5299 739.8237 304.9593 740.449 301.3578 740.9619 297.7289 741.3611 294.0762 741.6454 290.4034 741.8136 286.7142 741.8648 283.0122 741.7982 279.3013 741.6129 275.5853 741.3083 271.8681 740.884 268.1535 740.3395 264.4453 739.6747 260.7476 738.8893 257.0642 737.9834 253.399 736.9571 249.7561 735.8107 246.1393 734.5445 242.5527 733.1591 239 731.6551 235.4853 730.0333 232.0124 728.2946 228.5853 726.44 225.2078 724.4707 221.8837 722.3879 218.6169 720.1932 215.4111 717.888 212.27 715.4741 209.1974 712.9532 206.1968 710.3272 203.2718 707.5982 200.4259 704.7684 197.6627 701.84 194.9854 698.8155 192.3975 695.6973 189.9022 692.4882 187.5025 689.1908 185.2017 685.8081 183.0028 682.3429 180.9085 678.7984 178.9219 675.1777 177.0455 671.4841 175.282 667.721 173.634 663.8917 172.1038 660 170.6938 656.0494 169.4061 652.0436 168.2429 647.9864 167.2061 643.8817 166.2975 639.7335 165.5188 635.5457 164.8717 631.3225 164.3576 627.068 163.9778 622.7864 163.7335 618.482 163.6259 614.159 163.6557 609.8218 163.8239 605.4748 164.131 601.1223 164.5775 596.769 165.1638 592.4192 165.8902 588.0774 166.7567 583.7481 167.7632 579.436 168.9095 575.1454 170.1953 570.8811 171.62 566.6474 173.1829 562.4489 174.8833 558.2902 176.7202 554.1758 178.6924 550.11 180.7988 546.0975 183.0379 542.1426 185.4082 538.2497 187.908 534.4231 190.5355 530.6673 193.2886 526.9863 196.1653 523.3844 199.1632 519.8658 202.2801 516.4345 205.5133 513.0946 208.8602 509.8499 212.318 506.7044 215.8838 503.6617 219.5544 500.7256 223.3267 497.8997 227.1975 495.1875 231.1631 492.5924 235.2203 490.1176 239.3651 487.7664 243.594 485.5419 247.903 483.4469 252.2881 481.4844 256.7452 479.6571 261.2703 477.9675 265.8589 476.4182 270.5068 475.0114 275.2095 473.7494 279.9626 472.6342 284.7613 471.6678 289.601 470.8519 294.477 470.1881 299.3846 469.6779 304.3188 469.3227 309.2747 469.1236 314.2475 469.0816 319.232 469.1976 324.2234 469.4723 329.2164 469.9062 334.2061 470.4997 339.1872 471.2531 344.1548 472.1663 349.1036 473.2394 354.0285 474.4718 358.9243 475.8634 363.7859 477.4133 368.6082 479.1209 373.3861 480.9852 378.1143 483.0051 382.788 485.1793 387.402 487.5064 391.9514 489.9847 396.4311 492.6125 400.8363 495.3879 405.1621 498.3087 409.4037 501.3728 413.5563 504.5776 417.6154 507.9207 421.5762 511.3992 425.4344 515.0104 429.1853 518.7511 432.8248 522.6183 436.3485 526.6086 439.7524 530.7184 443.0323 534.9443 446.1843 539.2825 449.2046 543.7291 452.0895 548.2801 454.8355 552.9314 457.4389 557.6787 459.8966 562.5176 462.2053 567.4438 464.362 572.4525 466.3637 577.539 468.2076 582.6987 469.8913 587.9265 471.4121 593.2175 472.7678 598.5665 473.9563 603.9685 474.9755 609.4182 475.8236 614.9103 476.4989 620.4394 477 626"/>
+<use data-text="A" xlink:href="#art7font_2_40" transform="matrix(290,0,0,-290,123.774997,331)" fill="#e4cd85"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M491 626C491 627.6569 489.6569 629 488 629 486.3431 629 485 627.6569 485 626 485 624.3431 486.3431 623 488 623 489.6569 623 491 624.3431 491 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 814C303 815.6569 301.6569 817 300 817 298.3431 817 297 815.6569 297 814 297 812.3431 298.3431 811 300 811 301.6569 811 303 812.3431 303 814" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M115 626C115 627.6569 113.6569 629 112 629 110.3431 629 109 627.6569 109 626 109 624.3431 110.3431 623 112 623 113.6569 623 115 624.3431 115 626" fill="#e4cd85" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-74,852)" d="M303 438C303 439.6569 301.6569 441 300 441 298.3431 441 297 439.6569 297 438 297 436.3431 298.3431 435 300 435 301.6569 435 303 436.3431 303 438" fill="#e4cd85" fill-rule="evenodd"/>
+</g>
+</svg>
+</div></section>
+<section class="slide paper" data-notes="Al principio Ana se preguntaba si estaba lista para enseñar. Ahora quiere saber si su material ayuda a resolver una dificultad precisa."><div class="frame "><div>
+<div class="eyebrow">El siguiente ciclo</div>
+<h2>Una casilla nueva en la hoja</h2>
+<p class="text">Ana conserva la clase de veinte minutos y agrega una fila para el empaque.</p>
+<p class="idea">La próxima vez observará si las personas lo incluyen en el cálculo sin que ella se los recuerde.</p></div></div></section>
+<section class="slide big" data-notes="En la bitácora puedes guardar tu avance y volver otro día. Los dibujos son opcionales. También puedes describirlos con palabras."><div class="frame "><div>
+<div class="eyebrow">Cierre</div>
+<h2>¿Qué podrías probar esta semana?</h2>
+<p class="text">El primer paso de Ana fue enviar una invitación. El tuyo dependerá de la pregunta que quieras resolver.</p>
+<a href="taller/">Abrir la bitácora individual ↗</a></div></div></section>
+</div></div><script src="assets/motor/deck.js" defer></script></body></html>
